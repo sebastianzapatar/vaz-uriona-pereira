@@ -7,5 +7,12 @@
 !*.ipynb
 !.gitignore
 
+# Exceptions to allow image files
+!*.png
+!*.jpg
+!*.jpeg
+!*.gif
+!*.svg
+
 # If notebooks are in subdirectories, allow traversing directories
 !**/
