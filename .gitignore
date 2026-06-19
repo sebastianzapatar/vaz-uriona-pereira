@@ -1,8 +1,9 @@
 # Ignore all files by default
 *
 
-# Exceptions to allow index.html and .ipynb files
+# Exceptions to allow index.html, README.md, and .ipynb files
 !index.html
+!README.md
 !*.ipynb
 !.gitignore
 
