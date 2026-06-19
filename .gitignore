@@ -1,0 +1,10 @@
+# Ignore all files by default
+*
+
+# Exceptions to allow index.html and .ipynb files
+!index.html
+!*.ipynb
+!.gitignore
+
+# If notebooks are in subdirectories, allow traversing directories
+!**/

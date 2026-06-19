@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Técnico-Económico H2V & Amoníaco Verde</title>
+    
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax CDN for LaTeX equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #131a26;
+            --bg-card: #1e293b;
+            --accent-green: #10b981;
+            --accent-green-hover: #059669;
+            --accent-blue: #3b82f6;
+            --accent-teal: #14b8a6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        a {
+            color: var(--accent-green);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--accent-green-hover);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Language switcher styling --- */
+        .lang-selector {
+            display: flex;
+            gap: 0.25rem;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 0.2rem;
+            border-radius: 8px;
+            margin-left: 1.5rem;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            color: #fff;
+        }
+        .lang-btn.active {
+            background: var(--accent-green);
+            color: #0b0f19;
+        }
+
+        /* --- Language show/hide rules --- */
+        .lang-es, .lang-en, .lang-pt {
+            display: none !important;
+        }
+        body.lang-active-es span.lang-es,
+        body.lang-active-es strong.lang-es,
+        body.lang-active-es a.lang-es,
+        body.lang-active-es i.lang-es {
+            display: inline !important;
+        }
+        body.lang-active-es div.lang-es,
+        body.lang-active-es p.lang-es,
+        body.lang-active-es li.lang-es,
+        body.lang-active-es h1.lang-es,
+        body.lang-active-es h2.lang-es,
+        body.lang-active-es h3.lang-es,
+        body.lang-active-es h4.lang-es,
+        body.lang-active-es h5.lang-es {
+            display: block !important;
+        }
+
+        body.lang-active-en span.lang-en,
+        body.lang-active-en strong.lang-en,
+        body.lang-active-en a.lang-en,
+        body.lang-active-en i.lang-en {
+            display: inline !important;
+        }
+        body.lang-active-en div.lang-en,
+        body.lang-active-en p.lang-en,
+        body.lang-active-en li.lang-en,
+        body.lang-active-en h1.lang-en,
+        body.lang-active-en h2.lang-en,
+        body.lang-active-en h3.lang-en,
+        body.lang-active-en h4.lang-en,
+        body.lang-active-en h5.lang-en {
+            display: block !important;
+        }
+
+        body.lang-active-pt span.lang-pt,
+        body.lang-active-pt strong.lang-pt,
+        body.lang-active-pt a.lang-pt,
+        body.lang-active-pt i.lang-pt {
+            display: inline !important;
+        }
+        body.lang-active-pt div.lang-pt,
+        body.lang-active-pt p.lang-pt,
+        body.lang-active-pt li.lang-pt,
+        body.lang-active-pt h1.lang-pt,
+        body.lang-active-pt h2.lang-pt,
+        body.lang-active-pt h3.lang-pt,
+        body.lang-active-pt h4.lang-pt,
+        body.lang-active-pt h5.lang-pt {
+            display: block !important;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo i {
+            color: var(--accent-green);
+            filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.4));
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 5rem 0 3rem 0;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 40%, #a7f3d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Layout Grid --- */
+        .section {
+            padding: 5rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-teal));
+            border-radius: 2px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 968px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* --- Cards & Glassmorphism --- */
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 15px 35px -10px rgba(16, 185, 129, 0.1);
+        }
+
+        /* --- Parameter Badges --- */
+        .param-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .param-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .param-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-green);
+            opacity: 0.7;
+        }
+
+        .param-val {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .param-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- Equations styling --- */
+        .equation-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-left: 4px solid var(--accent-green);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+            font-size: 1.05rem;
+            overflow-x: auto;
+        }
+
+        /* --- Results Tables --- */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: rgba(30, 41, 59, 0.8);
+            color: #fff;
+            font-weight: 600;
+            padding: 1rem 1.25rem;
+            border-bottom: 2px solid var(--border-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            color: #e2e8f0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(30, 41, 59, 0.3);
+        }
+
+        .text-green { color: var(--accent-green); font-weight: 600; }
+        .text-blue { color: var(--accent-blue); font-weight: 600; }
+        .text-red { color: #f87171; font-weight: 600; }
+
+        /* --- Interactive Simulator --- */
+        .simulator-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 968px) {
+            .simulator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-panel {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .control-label span.val {
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border-color);
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+            transition: all 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #fff;
+        }
+
+        .scenario-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            background: var(--border-color);
+            border: none;
+            color: #fff;
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-p10 { border-bottom: 3px solid #f87171; }
+        .btn-p50 { border-bottom: 3px solid var(--accent-blue); }
+        .btn-p90 { border-bottom: 3px solid var(--accent-green); }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn.active-btn {
+            background: var(--accent-green);
+            color: #000;
+        }
+        
+        .btn-p10.active-btn { background: #f87171; color: #fff; }
+        .btn-p50.active-btn { background: var(--accent-blue); color: #fff; }
+        .btn-p90.active-btn { background: var(--accent-green); color: #000; }
+
+        .output-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .live-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .metric-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 0.25rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- Image Gallery --- */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .img-container {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(30, 41, 59, 0.3);
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .img-container:hover img {
+            transform: scale(1.02);
+        }
+
+        .img-caption {
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            .live-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #080c14;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Highlights --- */
+        .highlight-container {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .highlight-title {
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body class="lang-active-es">
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fa-solid fa-flask-vial"></i> H2V & Amônia
+            </div>
+            <div class="nav-wrapper">
+                <nav>
+                    <ul class="nav-links">
+                        <li>
+                            <a href="#inicio">
+                                <span class="lang-es">Inicio</span>
+                                <span class="lang-en">Home</span>
+                                <span class="lang-pt">Início</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#modelo">
+                                <span class="lang-es">El Modelo</span>
+                                <span class="lang-en">The Model</span>
+                                <span class="lang-pt">O Modelo</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#determinista">
+                                <span class="lang-es">Determinista</span>
+                                <span class="lang-en">Deterministic</span>
+                                <span class="lang-pt">Determinista</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#montecarlo">
+                                <span class="lang-es">Monte Carlo</span>
+                                <span class="lang-en">Monte Carlo</span>
+                                <span class="lang-pt">Monte Carlo</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#simulador">
+                                <span class="lang-es">Simulador</span>
+                                <span class="lang-en">Simulator</span>
+                                <span class="lang-pt">Simulador</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <!-- Language Selector Dropdown -->
+                <div class="lang-selector">
+                    <button class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES</button>
+                    <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">PT</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fa-solid fa-chart-line"></i>
+                <span class="lang-es">Reporte e Interactive Dashboard</span>
+                <span class="lang-en">Report & Interactive Dashboard</span>
+                <span class="lang-pt">Relatório & Dashboard Interativo</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="lang-es">Simulación Técnico-Económica de Hidrógeno y Amoníaco Verde en Brasil</span>
+                <span class="lang-en">Technical-Economic Simulation of Green Hydrogen & Ammonia in Brazil</span>
+                <span class="lang-pt">Simulação Técnico-Econômica de Hidrogênio e Amônia Verde no Brasil</span>
+            </h1>
+            <p class="hero-subtitle">
+                <span class="lang-es">Análisis de viabilidad financiera y gestión de riesgos mediante el método de Monte Carlo con 10,000 escenarios. Replicado con absoluta fidelidad a partir del modelo dinámico de AnyLogic original para una usina industrial de 3 GW.</span>
+                <span class="lang-en">Financial viability and risk management analysis using the Monte Carlo method with 10,000 scenarios. Replicated with absolute fidelity from the original AnyLogic dynamic model for a 3 GW industrial plant.</span>
+                <span class="lang-pt">Análise de viabilidade financeira e gestão de riscos utilizando o método de Monte Carlo com 10.000 cenários. Replicado com absoluta fidelidade a partir do modelo dinâmico original do AnyLogic para uma usina industrial de 3 GW.</span>
+            </p>
+
+            <div class="param-grid">
+                <div class="param-card">
+                    <div class="param-lbl">
+                        <span class="lang-es">Potencia Planta</span>
+                        <span class="lang-en">Plant Capacity</span>
+                        <span class="lang-pt">Potência da Usina</span>
+                    </div>
+                    <div class="param-val" style="color: var(--accent-green);">3.0 GW</div>
+                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">3,000,000 kW</div>
+                </div>
+                <div class="param-card">
+                    <div class="param-lbl">
+                        <span class="lang-es">Operación Anual</span>
+                        <span class="lang-en">Annual Operation</span>
+                        <span class="lang-pt">Operação Anual</span>
+                    </div>
+                    <div class="param-val" style="color: var(--accent-blue);">8,000 hs</div>
+                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">
+                        <span class="lang-es">Factor de Planta ~91.3%</span>
+                        <span class="lang-en">Plant Factor ~91.3%</span>
+                        <span class="lang-pt">Fator de Planta ~91.3%</span>
+                    </div>
+                </div>
+                <div class="param-card">
+                    <div class="param-lbl">
+                        <span class="lang-es">Producción Amonía</span>
+                        <span class="lang-en">Ammonia Production</span>
+                        <span class="lang-pt">Produção de Amônia</span>
+                    </div>
+                    <div class="param-val" style="color: var(--accent-teal);">2.89 M t/año</div>
+                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">
+                        <span class="lang-es">96% Exportada</span>
+                        <span class="lang-en">96% Exported</span>
+                        <span class="lang-pt">96% Exportada</span>
+                    </div>
+                </div>
+                <div class="param-card">
+                    <div class="param-lbl">
+                        <span class="lang-es">Precio de Venta Base</span>
+                        <span class="lang-en">Base Sale Price</span>
+                        <span class="lang-pt">Preço de Venda Base</span>
+                    </div>
+                    <div class="param-val" style="color: #fff;">$650 / t</div>
+                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">
+                        <span class="lang-es">Rango: $520 - $780</span>
+                        <span class="lang-en">Range: $520 - $780</span>
+                        <span class="lang-pt">Faixa: $520 - $780</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Explanation Section -->
+    <section id="modelo" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-es">1. Explicación del Modelo Técnico-Económico</span>
+                <span class="lang-en">1. Technical-Economic Model Explanation</span>
+                <span class="lang-pt">1. Explicação do Modelo Técnico-Econômico</span>
+            </h2>
+            
+            <div class="grid-2">
+                <div>
+                    <h3 style="margin-bottom: 1rem;">
+                        <i class="fa-solid fa-cogs" style="color: var(--accent-green); margin-right: 0.5rem;"></i>
+                        <span class="lang-es">Arquitectura del Sistema</span>
+                        <span class="lang-en">System Architecture</span>
+                        <span class="lang-pt">Arquitetura do Sistema</span>
+                    </h3>
+                    <p class="lang-es" style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        La planta modelada simula una usina integrada. La energía de entrada proviene de un parque <strong>eólico offshore</strong> exclusivo. El agua pura se alimenta a un sistema de <strong>electrolizadores</strong> que genera hidrógeno verde (H2V). Luego, el H2V entra a un reactor industrial de <strong>Haber-Bosch</strong> que sintetiza amoníaco licuado (NH3) para su exportación a granel por vía marítima.
+                    </p>
+                    <p class="lang-en" style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        The modeled plant simulates an integrated facility. The input power comes from an exclusive <strong>offshore wind</strong> farm. Pure water is fed into an <strong>electrolyzer</strong> system that generates green hydrogen (H2V). Then, the H2V enters an industrial <strong>Haber-Bosch</strong> reactor that synthesizes liquefied ammonia (NH3) for bulk maritime export.
+                    </p>
+                    <p class="lang-pt" style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        A usina modelada simula uma instalação integrada. A energia de entrada provém de um parque <strong>eólico offshore</strong> dedicado. A água pura é alimentada em um sistema de <strong>eletrolisadores</strong> que gera hidrogênio verde (H2V). Em seguida, o H2V entra em um reator industrial <strong>Haber-Bosch</strong> que sintetiza amônia liquefeita (NH3) para exportação marítima a granel.
+                    </p>
+                    
+                    <h4 style="margin-bottom: 0.5rem; color: #fff;">
+                        <span class="lang-es">Parámetros Clave del Modelo Original</span>
+                        <span class="lang-en">Key Parameters of the Original Model</span>
+                        <span class="lang-pt">Parâmetros-Chave do Modelo Original</span>
+                    </h4>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                        <span class="lang-es">Los parámetros financieros del modelo reproducen exactamente la lógica del archivo de AnyLogic (`.alp`), manteniendo las relaciones proporcionales y eficiencias:</span>
+                        <span class="lang-en">The financial parameters of the model exactly reproduce the logic of the AnyLogic (`.alp`) file, maintaining proportional relationships and efficiencies:</span>
+                        <span class="lang-pt">Os parâmetros financeiros do modelo reproduzem exatamente a lógica do arquivo AnyLogic (`.alp`), mantendo relações proporcionais e eficiências:</span>
+                    </p>
+                    
+                    <!-- Spanish list -->
+                    <ul class="lang-es" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><strong>Factor de conversión de amonía:</strong> \(0.0001205 \text{ t de amonía/kW por hora}\).</li>
+                        <li><strong>Horas operativas al año:</strong> \(8,000\text{ horas}\) sobre un total de 8,760 anuales.</li>
+                        <li><strong>Pérdida logística en puerto:</strong> Se asume una eficiencia del \(96\%\), es decir, el \(4\%\) de la amonía producida se disipa o consume en logística de exportación.</li>
+                        <li><strong>Costo del Terreno:</strong> Costo de uso de la tierra fijo por un valor de \(\$15,729.24\).</li>
+                    </ul>
+                    <!-- English list -->
+                    <ul class="lang-en" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><strong>Ammonia conversion factor:</strong> \(0.0001205 \text{ t of ammonia/kW per hour}\).</li>
+                        <li><strong>Annual operating hours:</strong> \(8,000\text{ hours}\) out of a total of 8,760 per year.</li>
+                        <li><strong>Port logistics loss:</strong> A \(96\%\) efficiency is assumed, meaning \(4\%\) of the produced ammonia is dissipated or consumed in export logistics.</li>
+                        <li><strong>Land Cost:</strong> Fixed land-use cost of \(\$15,729.24\).</li>
+                    </ul>
+                    <!-- Portuguese list -->
+                    <ul class="lang-pt" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><strong>Fator de conversão de amônia:</strong> \(0.0001205 \text{ t de amônia/kW por hora}\).</li>
+                        <li><strong>Horas operacionais por ano:</strong> \(8.000\text{ horas}\) de um total de 8.760 anuais.</li>
+                        <li><strong>Perda logística no porto:</strong> Assume-se uma eficiência de \(96\%\), ou seja, \(4\%\) da amônia produzida é dissipada ou consumida na logística de exportação.</li>
+                        <li><strong>Custo da Terra:</strong> Custo fixo de uso da terra de \(\$15.729,24\).</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem; color: #fff;">
+                        <i class="fa-solid fa-square-root-variable" style="color: var(--accent-teal); margin-right: 0.5rem;"></i>
+                        <span class="lang-es">Ecuaciones Financieras</span>
+                        <span class="lang-en">Financial Equations</span>
+                        <span class="lang-pt">Equações Financeiras</span>
+                    </h3>
+                    
+                    <h5 style="color: var(--text-muted); font-weight: 600;">
+                        <span class="lang-es">A. Gasto de Capital Inicial (CAPEX)</span>
+                        <span class="lang-en">A. Initial Capital Expenditure (CAPEX)</span>
+                        <span class="lang-pt">A. Investimento Inicial (CAPEX)</span>
+                    </h5>
+                    <div class="equation-box">
+                        \[CAPEX = (P \times C_{eolica}) + (P \times C_{eletro}) + (P \times C_{haber}) + C_{terra}\]
+                    </div>
+                    
+                    <h5 style="color: var(--text-muted); font-weight: 600; margin-top: 1.5rem;">
+                        <span class="lang-es">B. Capacidad de Producción y Exportación</span>
+                        <span class="lang-en">B. Production and Export Capacity</span>
+                        <span class="lang-pt">B. Capacidade de Produção e Exportação</span>
+                    </h5>
+                    <div class="equation-box">
+                        <div class="lang-es">
+                            \[Produccion = 0.0001205 \times P \times 8000 = 2,892,000 \text{ t/año}\]
+                            \[Exportacion = 0.96 \times Produccion = 2,776,320 \text{ t/año}\]
+                        </div>
+                        <div class="lang-en">
+                            \[Production = 0.0001205 \times P \times 8000 = 2,892,000 \text{ t/year}\]
+                            \[Export = 0.96 \times Production = 2,776,320 \text{ t/year}\]
+                        </div>
+                        <div class="lang-pt">
+                            \[Produção = 0.0001205 \times P \times 8000 = 2.892.000 \text{ t/ano}\]
+                            \[Exportação = 0.96 \times Produção = 2.776.320 \text{ t/ano}\]
+                        </div>
+                    </div>
+
+                    <h5 style="color: var(--text-muted); font-weight: 600; margin-top: 1.5rem;">
+                        <span class="lang-es">C. Costos de Operación Anual (OPEX)</span>
+                        <span class="lang-en">C. Annual Operational Expenditures (OPEX)</span>
+                        <span class="lang-pt">C. Custos Operacionais Anuais (OPEX)</span>
+                    </h5>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+                        <span class="lang-es">Consta de los costos de O&M (2% eólica, 2.5% electrolizador, 1% Haber-Bosch) más el costo portuario unitario de $0.96/t sobre la producción:</span>
+                        <span class="lang-en">Consists of O&M costs (2% wind, 2.5% electrolyzer, 1% Haber-Bosch) plus the unit port cost of $0.96/t on production:</span>
+                        <span class="lang-pt">Consiste nos custos de O&M (2% eólica, 2.5% eletrolisador, 1% Haber-Bosch) mais o custo portuário unitário de $0.96/t sobre a produção:</span>
+                    </p>
+                    <div class="equation-box" style="font-size: 0.95rem;">
+                        <div class="lang-es">
+                            \[OPEX = (0.02 \cdot P \cdot C_{eolica}) + (0.025 \cdot P \cdot C_{eletro}) + (0.01 \cdot P \cdot C_{haber}) + (0.96 \cdot Produccion)\]
+                        </div>
+                        <div class="lang-en">
+                            \[OPEX = (0.02 \cdot P \cdot C_{eolica}) + (0.025 \cdot P \cdot C_{eletro}) + (0.01 \cdot P \cdot C_{haber}) + (0.96 \cdot Production)\]
+                        </div>
+                        <div class="lang-pt">
+                            \[OPEX = (0.02 \cdot P \cdot C_{eolica}) + (0.025 \cdot P \cdot C_{eletro}) + (0.01 \cdot P \cdot C_{haber}) + (0.96 \cdot Produção)\]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deterministic Results Section -->
+    <section id="determinista" class="section" style="background-color: rgba(19, 26, 38, 0.5);">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-es">2. Resultados Deterministas (Fijados por Escenario)</span>
+                <span class="lang-en">2. Deterministic Results (Fixed by Scenario)</span>
+                <span class="lang-pt">2. Resultados Deterministas (Fixados por Cenário)</span>
+            </h2>
+            <p style="color: var(--text-muted); max-width: 900px; margin-bottom: 2.5rem;">
+                <span class="lang-es">Antes de correr la simulación de Monte Carlo, se ejecutó una simulación estática para tres escenarios fijos utilizando los parámetros exactos provistos en el archivo `.alp`. Estos tres escenarios definen los límites superiores, esperados e inferiores de mercado:</span>
+                <span class="lang-en">Before running the Monte Carlo simulation, a static simulation was executed for three fixed scenarios using the exact parameters provided in the `.alp` file. These three scenarios define the upper, expected, and lower bounds of the market:</span>
+                <span class="lang-pt">Antes de rodar a simulação de Monte Carlo, foi executada uma simulação estática para três cenários fixos usando os parâmetros exatos fornecidos no arquivo `.alp`. Esses três cenários definem os limites superior, esperado e inferior do mercado:</span>
+            </p>
+
+            <div class="table-responsive" style="margin-bottom: 3rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                <span class="lang-es">Parámetro / Indicador</span>
+                                <span class="lang-en">Parameter / Indicator</span>
+                                <span class="lang-pt">Parâmetro / Indicador</span>
+                            </th>
+                            <th>
+                                <span class="lang-es">Escenario Peor (P10)</span>
+                                <span class="lang-en">Worst-Case Scenario (P10)</span>
+                                <span class="lang-pt">Pior Cenário (P10)</span>
+                            </th>
+                            <th>
+                                <span class="lang-es">Escenario Medio (P50)</span>
+                                <span class="lang-en">Expected Scenario (P50)</span>
+                                <span class="lang-pt">Cenário Médio (P50)</span>
+                            </th>
+                            <th>
+                                <span class="lang-es">Escenario Mejor (P90)</span>
+                                <span class="lang-en">Best-Case Scenario (P90)</span>
+                                <span class="lang-pt">Melhor Cenário (P90)</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong class="lang-es">Costo Eólica Offshore</strong>
+                                <strong class="lang-en">Offshore Wind Cost</strong>
+                                <strong class="lang-pt">Custo Eólica Offshore</strong> ($/kW)
+                            </td>
+                            <td class="text-red">$7,170</td>
+                            <td class="text-blue">$6,235</td>
+                            <td class="text-green">$5,300</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="lang-es">Costo Electrolizador</strong>
+                                <strong class="lang-en">Electrolyzer Cost</strong>
+                                <strong class="lang-pt">Custo Eletrolisador</strong> ($/kW)
+                            </td>
+                            <td class="text-red">$720</td>
+                            <td class="text-blue">$600</td>
+                            <td class="text-green">$480</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="lang-es">Costo Haber-Bosch</strong>
+                                <strong class="lang-en">Haber-Bosch Cost</strong>
+                                <strong class="lang-pt">Custo Haber-Bosch</strong> ($/kW)
+                            </td>
+                            <td class="text-red">$0.0905</td>
+                            <td class="text-blue">$0.0787</td>
+                            <td class="text-green">$0.0669</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="lang-es">Precio de Venta de Amonía</strong>
+                                <strong class="lang-en">Ammonia Selling Price</strong>
+                                <strong class="lang-pt">Preço de Venda da Amônia</strong> ($/t)
+                            </td>
+                            <td class="text-red">$520</td>
+                            <td class="text-blue">$650</td>
+                            <td class="text-green">$780</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="lang-es">Uso de la Tierra</strong>
+                                <strong class="lang-en">Land Use</strong>
+                                <strong class="lang-pt">Uso da Terra</strong> ($)
+                            </td>
+                            <td>$17,302.00</td>
+                            <td>$15,729.24</td>
+                            <td>$14,156.00</td>
+                        </tr>
+                        <tr style="background-color: rgba(255,255,255,0.02); font-weight: 600;">
+                            <td>
+                                <strong class="lang-es">CAPEX Inicial Calculado</strong>
+                                <strong class="lang-en">Calculated Initial CAPEX</strong>
+                                <strong class="lang-pt">CAPEX Inicial Calculado</strong>
+                            </td>
+                            <td class="text-red">$23,670,288,802.00</td>
+                            <td class="text-blue">$20,505,251,829.24</td>
+                            <td class="text-green">$17,340,214,856.00</td>
+                        </tr>
+                        <tr style="background-color: rgba(255,255,255,0.02); font-weight: 600;">
+                            <td>
+                                <strong class="lang-es">OPEX Operacional Anual</strong>
+                                <strong class="lang-en">Annual Operational OPEX</strong>
+                                <strong class="lang-pt">OPEX Operacional Anual</strong>
+                            </td>
+                            <td class="text-red">$486,979,035.00</td>
+                            <td class="text-blue">$421,878,681.00</td>
+                            <td class="text-green">$356,778,327.00</td>
+                        </tr>
+                        <tr style="background-color: rgba(255,255,255,0.02); font-weight: 600;">
+                            <td>
+                                <strong class="lang-es">Ingreso Neto Anual</strong>
+                                <strong class="lang-en">Annual Net Income</strong>
+                                <strong class="lang-pt">Receita Líquida Anual</strong>
+                            </td>
+                            <td class="text-red">$1,016,860,965.00</td>
+                            <td class="text-blue">$1,457,921,319.00</td>
+                            <td class="text-green">$1,898,981,673.00</td>
+                        </tr>
+                        <tr style="background-color: rgba(16, 185, 129, 0.05); font-weight: 700; font-size: 1.05rem;">
+                            <td>
+                                <strong class="lang-es">Periodo de Payback Simple</strong>
+                                <strong class="lang-en">Simple Payback Period</strong>
+                                <strong class="lang-pt">Período de Payback Simples</strong>
+                            </td>
+                            <td class="text-red">
+                                <span class="lang-es">24 años</span>
+                                <span class="lang-en">24 years</span>
+                                <span class="lang-pt">24 anos</span>
+                            </td>
+                            <td class="text-blue">
+                                <span class="lang-es">15 años</span>
+                                <span class="lang-en">15 years</span>
+                                <span class="lang-pt">15 anos</span>
+                            </td>
+                            <td class="text-green">
+                                <span class="lang-es">10 años</span>
+                                <span class="lang-en">10 years</span>
+                                <span class="lang-pt">10 anos</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="image-gallery">
+                <div class="img-container">
+                    <img src="cuaderno_simulacion_anylogic_original_files/cuaderno_simulacion_anylogic_original_7_0.png" alt="Curvas de flujo de caja acumulado deterministas">
+                    <div class="img-caption">
+                        <span class="lang-es">Evolución del Flujo de Caja Acumulado (30 años) para los tres escenarios deterministas originales.</span>
+                        <span class="lang-en">Evolution of Cumulative Cash Flow (30 years) for the three original deterministic scenarios.</span>
+                        <span class="lang-pt">Evolução do Fluxo de Caixa Acumulado (30 anos) para os três cenários deterministas originais.</span>
+                    </div>
+                </div>
+                <div class="img-container">
+                    <img src="cuaderno_simulacion_anylogic_original_files/cuaderno_simulacion_anylogic_original_7_1.png" alt="CAPEX inicial comparado">
+                    <div class="img-caption">
+                        <span class="lang-es">Inversión Inicial Requerida (CAPEX) comparada entre escenarios deterministas (Miles de millones USD).</span>
+                        <span class="lang-en">Initial Investment Required (CAPEX) compared across deterministic scenarios (Billion USD).</span>
+                        <span class="lang-pt">Investimento Inicial Requerido (CAPEX) comparado entre cenários deterministas (Bilhões USD).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monte Carlo Section -->
+    <section id="montecarlo" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-es">3. Simulación de Monte Carlo (10,000 Escenarios)</span>
+                <span class="lang-en">3. Monte Carlo Simulation (10,000 Scenarios)</span>
+                <span class="lang-pt">3. Simulação de Monte Carlo (10.000 Cenários)</span>
+            </h2>
+            
+            <div class="highlight-container">
+                <h3 class="highlight-title">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span class="lang-es">¿Cómo se generó e instrumentó la simulación estocástica?</span>
+                    <span class="lang-en">How was the stochastic simulation generated and instrumented?</span>
+                    <span class="lang-pt">Como a simulação estocástica foi gerada e instrumentada?</span>
+                </h3>
+                <p class="lang-es" style="margin-bottom: 1.5rem;">
+                    Para evaluar la incertidumbre combinada y evitar los sesgos de escenarios fijos estáticos, se implementó un algoritmo en Python que simula <strong>10,000 corridas aleatorias</strong>. En cada ejecución, se toman muestras continuas independientes a partir de <strong>Distribuciones de Probabilidad Uniformes</strong> para las variables de entrada clave. Las variables críticas varían de forma simultánea en cada iteración dentro de los siguientes rangos centrados en la media de AnyLogic:
+                </p>
+                <p class="lang-en" style="margin-bottom: 1.5rem;">
+                    To evaluate the combined uncertainty and avoid the bias of static fixed scenarios, a Python algorithm was implemented simulating <strong>10,000 random runs</strong>. In each execution, continuous independent samples are drawn from <strong>Uniform Probability Distributions</strong> for the key input variables. The critical variables vary simultaneously in each iteration within the following ranges centered on the AnyLogic mean:
+                </p>
+                <p class="lang-pt" style="margin-bottom: 1.5rem;">
+                    Para avaliar a incerteza combinada e evitar os vieses de cenários fixos estáticos, foi implementado um algoritmo em Python que simula <strong>10.000 execuções aleatórias</strong>. Em cada execução, são coletadas amostras contínuas independentes a partir de <strong>Distribuições de Probabilidade Uniformes</strong> para as principais variáveis de entrada. As variáveis críticas variam simultaneamente em cada iteração dentro dos seguintes limites centrados na média do AnyLogic:
+                </p>
+                
+                <!-- Spanish list -->
+                <ul class="lang-es" style="padding-left: 2rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; color: #cbd5e1;">
+                    <li><strong>Precio de Venta (\(P_{venda}\)):</strong> \(Uniforme(520, 780)\) USD/t (\(\pm 20\%\) de incertidumbre de mercado).</li>
+                    <li><strong>Costo Eólica Offshore (\(C_{eolica}\)):</strong> \(Uniforme(5300, 7170)\) USD/kW (\(\pm 15\%\) de variación de instalación).</li>
+                    <li><strong>Costo Electrolizador (\(C_{eletro}\)):</strong> \(Uniforme(480, 720)\) USD/kW (\(\pm 20\%\) de variación tecnológica).</li>
+                    <li><strong>Costo Haber-Bosch (\(C_{haber}\)):</strong> \(Uniforme(0.0669, 0.0905)\) USD/kW (\(\pm 15\%\) de variación de reactor).</li>
+                    <li><strong>Uso de la Tierra (\(C_{terra}\)):</strong> \(Uniforme(14156, 17302)\) USD (\(\pm 10\%\) costo inmobiliario).</li>
+                </ul>
+                <!-- English list -->
+                <ul class="lang-en" style="padding-left: 2rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; color: #cbd5e1;">
+                    <li><strong>Sale Price (\(P_{venda}\)):</strong> \(Uniform(520, 780)\) USD/t (\(\pm 20\%\) market uncertainty).</li>
+                    <li><strong>Offshore Wind Cost (\(C_{eolica}\)):</strong> \(Uniform(5300, 7170)\) USD/kW (\(\pm 15\%\) installation variance).</li>
+                    <li><strong>Electrolyzer Cost (\(C_{eletro}\)):</strong> \(Uniform(480, 720)\) USD/kW (\(\pm 20\%\) technological variance).</li>
+                    <li><strong>Haber-Bosch Cost (\(C_{haber}\)):</strong> \(Uniform(0.0669, 0.0905)\) USD/kW (\(\pm 15\%\) reactor variance).</li>
+                    <li><strong>Land Use (\(C_{terra}\)):</strong> \(Uniform(14156, 17302)\) USD (\(\pm 10\%\) real estate cost).</li>
+                </ul>
+                <!-- Portuguese list -->
+                <ul class="lang-pt" style="padding-left: 2rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; color: #cbd5e1;">
+                    <li><strong>Preço de Venda (\(P_{venda}\)):</strong> \(Uniforme(520, 780)\) USD/t (\(\pm 20\%\) de incerteza de mercado).</li>
+                    <li><strong>Custo Eólica Offshore (\(C_{eolica}\)):</strong> \(Uniforme(5300, 7170)\) USD/kW (\(\pm 15\%\) de variação de instalação).</li>
+                    <li><strong>Custo Eletrolisador (\(C_{eletro}\)):</strong> \(Uniforme(480, 720)\) USD/kW (\(\pm 20\%\) de variação tecnológica).</li>
+                    <li><strong>Custo Haber-Bosch (\(C_{haber}\)):</strong> \(Uniforme(0.0669, 0.0905)\) USD/kW (\(\pm 15\%\) de variação do reator).</li>
+                    <li><strong>Uso da Terra (\(C_{terra}\)):</strong> \(Uniforme(14156, 17302)\) USD (\(\pm 10\%\) custo imobiliário).</li>
+                </ul>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 4rem;">
+                <div>
+                    <h3 style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-bullseye" style="color: var(--accent-teal); margin-right: 0.5rem;"></i>
+                        <span class="lang-es">Selección de los 3 Escenarios Estocásticos</span>
+                        <span class="lang-en">Selection of the 3 Stochastic Scenarios</span>
+                        <span class="lang-pt">Seleção dos 3 Cenários Estocásticos</span>
+                    </h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        <span class="lang-es">Al término de las 10,000 corridas, se analizó el vector resultante de los Flujos de Caja Acumulados en el Año 30. Para sintetizar la distribución de probabilidad completa del riesgo de la usina, se extrajeron 3 puntos específicos:</span>
+                        <span class="lang-en">At the end of the 10,000 runs, the resulting vector of Cumulative Cash Flows in Year 30 was analyzed. To synthesize the complete probability distribution of the plant's risk, 3 specific points were extracted:</span>
+                        <span class="lang-pt">Ao final das 10.000 execuções, o vetor resultante dos Fluxos de Caixa Acumulados no Ano 30 foi analisado. Para sintetizar a distribuição de probabilidade completa do risco da usina, foram extraídos 3 pontos específicos:</span>
+                    </p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        <div style="border-left: 3px solid #f87171; padding-left: 1rem;">
+                            <strong style="color: #fff; font-size: 1.1rem;">
+                                <span class="lang-es">1. Peor Escenario (Worst-Case / P10)</span>
+                                <span class="lang-en">1. Worst Scenario (Worst-Case / P10)</span>
+                                <span class="lang-pt">1. Pior Cenário (Worst-Case / P10)</span>
+                            </strong>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                                <span class="lang-es">Seleccionado como el <strong>Percentil 10 (\(P_{10}\))</strong>. Significa que el proyecto tiene un <strong>90% de probabilidad de superar</strong> este flujo de caja acumulado. Representa el límite financiero de alto riesgo.</span>
+                                <span class="lang-en">Selected as the <strong>10th Percentile (\(P_{10}\))</strong>. This means the project has a <strong>90% probability of exceeding</strong> this cumulative cash flow. Represents the high-risk financial boundary.</span>
+                                <span class="lang-pt">Selecionado como o <strong>Percentil 10 (\(P_{10}\))</strong>. Significa que o projeto possui <strong>90% de probabilidade de superar</strong> este fluxo de caixa acumulado. Representa o limite financeiro de alto risco.</span>
+                                <br><strong class="text-red">
+                                    <span class="lang-es">Flujo Acumulado Final: $13.60 Mil Millones (Billion)</span>
+                                    <span class="lang-en">Final Cumulative Cash Flow: $13.60 Billion</span>
+                                    <span class="lang-pt">Fluxo Acumulado Final: $13.60 Bilhões (Billion)</span>
+                                </strong>
+                            </p>
+                        </div>
+                        <div style="border-left: 3px solid var(--accent-blue); padding-left: 1rem;">
+                            <strong style="color: #fff; font-size: 1.1rem;">
+                                <span class="lang-es">2. Escenario Medio (Average / Media)</span>
+                                <span class="lang-en">2. Average Scenario (Mean)</span>
+                                <span class="lang-pt">2. Cenário Médio (Média)</span>
+                            </strong>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                                <span class="lang-es">Seleccionado como la <strong>Media Aritmética</strong>. Representa el valor central esperado considerando todo el espectro de incertidumbre técnica y de precios de venta.</span>
+                                <span class="lang-en">Selected as the <strong>Arithmetic Mean</strong>. Represents the expected central value considering the entire technical and sale price uncertainty spectrum.</span>
+                                <span class="lang-pt">Selecionado como a <strong>Média Aritmética</strong>. Representa o valor central esperado considerando todo o espectro de incerteza técnica e de preços de venda.</span>
+                                <br><strong class="text-blue">
+                                    <span class="lang-es">Flujo Acumulado Final: $23.06 Mil Millones (Billion)</span>
+                                    <span class="lang-en">Final Cumulative Cash Flow: $23.06 Billion</span>
+                                    <span class="lang-pt">Fluxo Acumulado Final: $23.06 Bilhões (Billion)</span>
+                                </strong>
+                            </p>
+                        </div>
+                        <div style="border-left: 3px solid var(--accent-green); padding-left: 1rem;">
+                            <strong style="color: #fff; font-size: 1.1rem;">
+                                <span class="lang-es">3. Mejor Escenario (Best-Case / P90)</span>
+                                <span class="lang-en">3. Best Scenario (Best-Case / P90)</span>
+                                <span class="lang-pt">3. Melhor Cenário (Best-Case / P90)</span>
+                            </strong>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                                <span class="lang-es">Seleccionado como el <strong>Percentil 90 (\(P_{90}\))</strong>. Representa el umbral superior óptimo. Únicamente hay un <strong>10% de probabilidad de alcanzar o superar</strong> esta rentabilidad en condiciones de mercado ideales.</span>
+                                <span class="lang-en">Selected as the <strong>90th Percentile (\(P_{90}\))</strong>. Represents the optimal upper threshold. There is only a <strong>10% probability of reaching or exceeding</strong> this profitability under ideal market conditions.</span>
+                                <span class="lang-pt">Selecionado como o <strong>Percentil 90 (\(P_{90}\))</strong>. Representa o limite superior ideal. Há apenas <strong>10% de probabilidade de alcançar ou superar</strong> esta rentabilidade em condições ideais de mercado.</span>
+                                <br><strong class="text-green">
+                                    <span class="lang-es">Flujo Acumulado Final: $32.54 Mil Millones (Billion)</span>
+                                    <span class="lang-en">Final Cumulative Cash Flow: $32.54 Billion</span>
+                                    <span class="lang-pt">Fluxo Acumulado Final: $32.54 Bilhões (Billion)</span>
+                                </strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem; color: #fff;">
+                        <i class="fa-solid fa-chart-pie" style="color: var(--accent-green); margin-right: 0.5rem;"></i>
+                        <span class="lang-es">Métricas de la Simulación</span>
+                        <span class="lang-en">Simulation Metrics</span>
+                        <span class="lang-pt">Métricas da Simulação</span>
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                        <span class="lang-es">Las ejecuciones se procesaron en Python, permitiendo extraer la probabilidad acumulada exacta del proyecto a través del tiempo.</span>
+                        <span class="lang-en">The runs were processed in Python, allowing the extraction of the project's exact cumulative probability over time.</span>
+                        <span class="lang-pt">As execuções foram processadas em Python, permitindo extrair a probabilidade acumulada exata do projeto ao longo do tempo.</span>
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-muted);">
+                                <span class="lang-es">Iteraciones Corridas:</span>
+                                <span class="lang-en">Iterations Run:</span>
+                                <span class="lang-pt">Iterações Rodadas:</span>
+                            </span>
+                            <span style="font-weight: 600;">10,000</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-muted);">
+                                <span class="lang-es">Semilla de Aleatoriedad:</span>
+                                <span class="lang-en">Random Seed:</span>
+                                <span class="lang-pt">Semente de Aleatoriedade:</span>
+                            </span>
+                            <span style="font-family: monospace;">42 (Fixed Seed)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-muted);">
+                                <span class="lang-es">Probabilidad de Pérdida (Año 30):</span>
+                                <span class="lang-en">Loss Probability (Year 30):</span>
+                                <span class="lang-pt">Probabilidade de Perda (Ano 30):</span>
+                            </span>
+                            <span class="text-green">
+                                <span class="lang-es">0.00% (Siempre supera $0)</span>
+                                <span class="lang-en">0.00% (Always exceeds $0)</span>
+                                <span class="lang-pt">0.00% (Sempre supera $0)</span>
+                            </span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-muted);">
+                                <span class="lang-es">Desviación Estándar del Flujo Final:</span>
+                                <span class="lang-en">Standard Deviation of Final Flow:</span>
+                                <span class="lang-pt">Desvio Padrão do Fluxo Final:</span>
+                            </span>
+                            <span>
+                                <span class="lang-es">$7.38 Mil Millones</span>
+                                <span class="lang-en">$7.38 Billion</span>
+                                <span class="lang-pt">$7.38 Bilhões</span>
+                            </span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">
+                                <span class="lang-es">Rango del Flujo de Caja Final:</span>
+                                <span class="lang-en">Final Cash Flow Range:</span>
+                                <span class="lang-pt">Faixa de Fluxo de Caixa Final:</span>
+                            </span>
+                            <span>
+                                <span class="lang-es">$2.84 B a $42.92 B</span>
+                                <span class="lang-en">$2.84 B to $42.92 B</span>
+                                <span class="lang-pt">$2.84 B a $42.92 B</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-gallery">
+                <div class="img-container">
+                    <img src="cuaderno_simulacion_anylogic_original_files/cuaderno_simulacion_anylogic_original_11_1.png" alt="Gráfico de Histograma y Curva S del flujo de caja de Monte Carlo">
+                    <div class="img-caption">
+                        <span class="lang-es">Análisis de Monte Carlo: Histograma de Probabilidad y Curva S del Flujo de Caja al Año 30.</span>
+                        <span class="lang-en">Monte Carlo Analysis: Probability Histogram and S-Curve of Cash Flow at Year 30.</span>
+                        <span class="lang-pt">Análise de Monte Carlo: Histograma de Probabilidade e Curva S do Fluxo de Caixa no Ano 30.</span>
+                    </div>
+                </div>
+                <div class="img-container">
+                    <img src="cuaderno_simulacion_anylogic_original_files/cuaderno_simulacion_anylogic_original_13_0.png" alt="Espectro de flujos de caja o Fan Chart de Monte Carlo">
+                    <div class="img-caption">
+                        <span class="lang-es">Espectro Estocástico (Fan Chart) año por año, mostrando la dispersión del flujo de caja en el tiempo.</span>
+                        <span class="lang-en">Stochastic Spectrum (Fan Chart) year by year, showing the dispersion of cash flow over time.</span>
+                        <span class="lang-pt">Espectro Estocástico (Fan Chart) ano a ano, mostrando a dispersão do fluxo de caixa no tempo.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulator Section -->
+    <section id="simulador" class="section" style="background-color: rgba(19, 26, 38, 0.5);">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-es">4. Simulador Técnico-Económico Interactivo</span>
+                <span class="lang-en">4. Interactive Technical-Economic Simulator</span>
+                <span class="lang-pt">4. Simulador Técnico-Econômico Interativo</span>
+            </h2>
+            <p style="color: var(--text-muted); max-width: 900px; margin-bottom: 2.5rem;">
+                <span class="lang-es">Modifica los parámetros unitarios de CAPEX y el precio de venta en tiempo real para visualizar cómo evoluciona la trayectoria de flujo de caja acumulado a 30 años y calcular el payback estimado del proyecto de manera dinámica.</span>
+                <span class="lang-en">Modify the unit CAPEX parameters and the sale price in real-time to visualize how the 30-year cumulative cash flow trajectory evolves and dynamically calculate the estimated project payback.</span>
+                <span class="lang-pt font-pt">Modifique os parâmetros unitários de CAPEX e o preço de venda em tempo real para visualizar como a trajetória do fluxo de caixa acumulado de 30 anos evolui e calcular dinamicamente o payback estimado do projeto.</span>
+            </p>
+
+            <div class="simulator-container">
+                <div class="control-panel">
+                    <h4 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <span class="lang-es">Preajustes Fijos</span>
+                        <span class="lang-en">Fixed Presets</span>
+                        <span class="lang-pt">Predefinições Fixas</span>
+                    </h4>
+                    <div class="scenario-buttons">
+                        <button class="btn btn-p10" onclick="loadPreset('p10')">
+                            <span class="lang-es">Peor</span><span class="lang-en">Worst</span><span class="lang-pt">Pior</span>
+                        </button>
+                        <button class="btn btn-p50 active-btn" onclick="loadPreset('p50')">
+                            <span class="lang-es">Medio</span><span class="lang-en">Expected</span><span class="lang-pt">Médio</span>
+                        </button>
+                        <button class="btn btn-p90" onclick="loadPreset('p90')">
+                            <span class="lang-es">Mejor</span><span class="lang-en">Best</span><span class="lang-pt">Melhor</span>
+                        </button>
+                    </div>
+
+                    <h4 style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 0.5rem;">
+                        <span class="lang-es">Entradas del Proyecto</span>
+                        <span class="lang-en">Project Inputs</span>
+                        <span class="lang-pt">Entradas do Projeto</span>
+                    </h4>
+                    
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>
+                                <span class="lang-es">Eólica Offshore ($/kW)</span>
+                                <span class="lang-en">Offshore Wind ($/kW)</span>
+                                <span class="lang-pt">Eólica Offshore ($/kW)</span>
+                            </span>
+                            <span class="val" id="lbl-eolica">$6,235</span>
+                        </div>
+                        <input type="range" id="input-eolica" min="4500" max="8000" step="50" value="6235" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>
+                                <span class="lang-es">Electrolizador ($/kW)</span>
+                                <span class="lang-en">Electrolyzer ($/kW)</span>
+                                <span class="lang-pt">Eletrolisador ($/kW)</span>
+                            </span>
+                            <span class="val" id="lbl-eletro">$600</span>
+                        </div>
+                        <input type="range" id="input-eletro" min="300" max="1000" step="10" value="600" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>
+                                <span class="lang-es">Reactor Haber-Bosch ($/kW)</span>
+                                <span class="lang-en">Haber-Bosch Reactor ($/kW)</span>
+                                <span class="lang-pt">Reator Haber-Bosch ($/kW)</span>
+                            </span>
+                            <span class="val" id="lbl-haber">$0.0787</span>
+                        </div>
+                        <input type="range" id="input-haber" min="0.05" max="0.12" step="0.001" value="0.0787" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>
+                                <span class="lang-es">Precio Venta Amonía ($/t)</span>
+                                <span class="lang-en">Ammonia Sale Price ($/t)</span>
+                                <span class="lang-pt">Preço de Venda Amônia ($/t)</span>
+                            </span>
+                            <span class="val" id="lbl-preco">$650</span>
+                        </div>
+                        <input type="range" id="input-preco" min="400" max="900" step="10" value="650" oninput="updateSimulation()">
+                    </div>
+                </div>
+
+                <div class="output-panel">
+                    <div class="live-metrics">
+                        <div class="metric-card" style="border-top: 3px solid var(--accent-red);">
+                            <div class="param-lbl">
+                                <span class="lang-es">CAPEX Inicial</span>
+                                <span class="lang-en">Initial CAPEX</span>
+                                <span class="lang-pt">CAPEX Inicial</span>
+                            </div>
+                            <div class="metric-val" id="val-capex">$20.51 B</div>
+                        </div>
+                        <div class="metric-card" style="border-top: 3px solid var(--accent-blue);">
+                            <div class="param-lbl">
+                                <span class="lang-es">Neto Anual</span>
+                                <span class="lang-en">Net Annual</span>
+                                <span class="lang-pt">Líquido Anual</span>
+                            </div>
+                            <div class="metric-val" id="val-net">$1.46 B</div>
+                        </div>
+                        <div class="metric-card" style="border-top: 3px solid var(--accent-green);">
+                            <div class="param-lbl">
+                                <span class="lang-es">Payback Simple</span>
+                                <span class="lang-en">Simple Payback</span>
+                                <span class="lang-pt">Payback Simples</span>
+                            </div>
+                            <div class="metric-val text-green" id="val-payback">15 Años</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas id="liveChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <i class="fa-solid fa-flask-vial" style="color: var(--accent-green);"></i> H2V & Amônia
+            </div>
+            <p style="margin-bottom: 0.5rem;">
+                <span class="lang-es">Reporte Metodológico de Simulación y Análisis Técnico-Económico.</span>
+                <span class="lang-en">Technical-Economic Simulation and Methodological Analysis Report.</span>
+                <span class="lang-pt">Relatório Metodológico de Simulação e Análise Técnico-Econômica.</span>
+            </p>
+            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.2);">
+                <span class="lang-es">© 2026 - Universidad EIA. Todos los derechos reservados.</span>
+                <span class="lang-en">© 2026 - EIA University. All rights reserved.</span>
+                <span class="lang-pt">© 2026 - Universidade EIA. Todos os direitos reservados.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        const presets = {
+            p10: { eolica: 7170, eletro: 720, haber: 0.0905, preco: 520 },
+            p50: { eolica: 6235, eletro: 600, haber: 0.0787, preco: 650 },
+            p90: { eolica: 5300, eletro: 480, haber: 0.0669, preco: 780 }
+        };
+
+        const POTENCIA = 3000000;
+        const HORAS = 8000;
+        const CONVERSION = 0.0001205;
+        const EF_LOGISTICA = 0.96;
+        const USO_TERRA = 15729.24;
+
+        let liveChart = null;
+        let currentLang = 'es';
+
+        // Language config for dynamic texts (charts & metrics)
+        const langTexts = {
+            es: {
+                chartLabel: 'Flujo de Caja Acumulado (Miles de Millones USD)',
+                chartXAxis: 'Año del Proyecto',
+                sinRetorno: 'Sin Retorno',
+                anios: ' Años',
+                billon: ' B'
+            },
+            en: {
+                chartLabel: 'Cumulative Cash Flow (Billion USD)',
+                chartXAxis: 'Project Year',
+                sinRetorno: 'No Payback',
+                anios: ' Years',
+                billon: ' B'
+            },
+            pt: {
+                chartLabel: 'Fluxo de Caixa Acumulado (Bilhões USD)',
+                chartXAxis: 'Ano do Projeto',
+                sinRetorno: 'Sem Retorno',
+                anios: ' Anos',
+                billon: ' B'
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Set layout body class
+            document.body.className = `lang-active-${lang}`;
+            
+            // Toggle active switcher button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`btn-${lang}`).classList.add('active');
+
+            // Force update dynamic charts/outputs
+            updateSimulation();
+        }
+
+        // Load parameter presets
+        function loadPreset(presetName) {
+            const p = presets[presetName];
+            document.getElementById('input-eolica').value = p.eolica;
+            document.getElementById('input-eletro').value = p.eletro;
+            document.getElementById('input-haber').value = p.haber;
+            document.getElementById('input-preco').value = p.preco;
+
+            // Update button states
+            document.querySelectorAll('.scenario-buttons .btn').forEach(btn => {
+                btn.classList.remove('active-btn');
+            });
+            document.querySelector(`.btn-${presetName}`).classList.add('active-btn');
+
+            updateSimulation();
+        }
+
+        function formatBillion(value) {
+            const t = langTexts[currentLang];
+            return '$' + (value / 1e9).toFixed(2) + t.billon;
+        }
+
+        // Main Simulation calculation
+        function updateSimulation() {
+            // Read inputs
+            const custoEolica = parseFloat(document.getElementById('input-eolica').value);
+            const custoEletro = parseFloat(document.getElementById('input-eletro').value);
+            const custoHaber = parseFloat(document.getElementById('input-haber').value);
+            const precoVenda = parseFloat(document.getElementById('input-preco').value);
+
+            // Update range slider labels
+            document.getElementById('lbl-eolica').innerText = '$' + custoEolica.toLocaleString();
+            document.getElementById('lbl-eletro').innerText = '$' + custoEletro.toLocaleString();
+            document.getElementById('lbl-haber').innerText = '$' + custoHaber.toFixed(4);
+            document.getElementById('lbl-preco').innerText = '$' + precoVenda.toLocaleString();
+
+            // Computations
+            const capex = (POTENCIA * custoEolica) + (POTENCIA * custoEletro) + (POTENCIA * custoHaber) + USO_TERRA;
+            
+            const opex_OM = (0.02 * POTENCIA * custoEolica) + 
+                            (0.025 * POTENCIA * custoEletro) + 
+                            (0.01 * POTENCIA * custoHaber);
+            
+            const produccion = POTENCIA * HORAS * CONVERSION; // 2,892,000 t/año
+            const exportacion = EF_LOGISTICA * produccion;   // 2,776,320 t/año
+            
+            const opex = opex_OM + (0.96 * produccion);      // Port costs
+            const receita = produccion * precoVenda;
+            const flujoNetoAnual = receita - opex;
+
+            // Generate Year by Year Cash Flow Path
+            const years = Array.from({length: 31}, (_, i) => i);
+            const cf_path = [];
+            let current_cf = -capex;
+            cf_path.push(current_cf);
+
+            let payback = -1;
+            for (let t = 1; t <= 30; t++) {
+                current_cf += flujoNetoAnual;
+                cf_path.push(current_cf);
+                if (current_cf >= 0 && payback === -1) {
+                    payback = t;
+                }
+            }
+
+            // Get translation parameters
+            const text = langTexts[currentLang];
+
+            // Update UI Card Values
+            document.getElementById('val-capex').innerText = formatBillion(capex);
+            document.getElementById('val-net').innerText = formatBillion(flujoNetoAnual);
+            document.getElementById('val-payback').innerText = payback === -1 ? text.sinRetorno : payback + text.anios;
+
+            // Convert to Billion for Charting
+            const cf_billion_path = cf_path.map(val => val / 1e9);
+
+            // Update Chart
+            updateChart(years, cf_billion_path, text.chartLabel, text.chartXAxis);
+        }
+
+        // Render/Update Chart.js Chart
+        function updateChart(labels, data, datasetLabel, xAxisLabel) {
+            const ctx = document.getElementById('liveChart').getContext('2d');
+            
+            if (liveChart) {
+                liveChart.data.datasets[0].data = data;
+                liveChart.data.datasets[0].label = datasetLabel;
+                liveChart.options.scales.x.title.text = xAxisLabel;
+                liveChart.update();
+            } else {
+                liveChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: datasetLabel,
+                            data: data,
+                            borderColor: '#10b981',
+                            borderWidth: 3,
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            fill: true,
+                            tension: 0.1,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#10b981'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: '#94a3b8'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                ticks: {
+                                    color: '#94a3b8',
+                                    callback: function(value) {
+                                        const text = langTexts[currentLang];
+                                        return '$' + value.toFixed(1) + text.billon;
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(51, 65, 85, 0.5)'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: xAxisLabel,
+                                    color: '#94a3b8'
+                                },
+                                ticks: {
+                                    color: '#94a3b8'
+                                },
+                                grid: {
+                                    color: 'rgba(51, 65, 85, 0.5)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateSimulation();
+        };
+    </script>
+</body>
+</html>
