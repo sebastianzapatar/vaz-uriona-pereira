@@ -16,3 +16,15 @@
 
 # If notebooks are in subdirectories, allow traversing directories
 !**/
+
+# Código y datos del análisis del artículo (articulo/analisis). El manuscrito
+# (main.tex, cover_letter.tex, references.bib, resultados.tex, PDF y figuras)
+# NO se sube al repositorio.
+!articulo/analisis/*.py
+!articulo/analisis/requirements.txt
+!articulo/analisis/datos/*.csv
+!articulo/analisis/datos/*.json
+articulo/*.png
+articulo/figures/
+articulo/analisis/.venv/
+articulo/analisis/__pycache__/

@@ -1,86 +1,89 @@
-# Techno-Economic Simulation of a Green Hydrogen and Ammonia Production Plant
+# Green ammonia export from Pecém, Brazil: offshore wind or onshore wind and solar?
 
-This repository implements a **techno-economic simulation model** in Python to evaluate the financial feasibility of a large-scale green hydrogen and ammonia production facility in Ceará, Brazil. The model is replicated directly from the original dynamic simulation model in AnyLogic (`.alp`).
+Techno-economic assessment of a green hydrogen and ammonia export plant at the Port of Pecém (Ceará, Brazil).
+The repository contains:
 
-To evaluate capital cost sensitivity and market volatility, the model runs a **10,000-run stochastic Monte Carlo simulation** alongside traditional deterministic scenario evaluations.
+1. an exact Python replication of the original AnyLogic system-dynamics model of a 3 GW offshore wind-to-ammonia plant
+   (Felicidade, UFSC, 2024);
+2. an audit and corrected discounted-cash-flow model, with Monte Carlo and Sobol uncertainty analysis;
+3. an hourly model driven by ten years of ERA5 reanalysis data (2015–2024), with linear-programming sizing and dispatch
+   of the electrolyser, hydrogen storage and a flexible Haber–Bosch loop;
+4. a least-cost design model that compares offshore wind, onshore wind + solar PV and hybrid supply for 1 Mt/yr of ammonia,
+   with 2023 and 2030 costs.
 
----
+Interactive report (ES / EN / PT): [`index.html`](index.html).
 
-## 📋 Context and Base Model Assumptions (AnyLogic Original)
+## Key results
 
-The engineering and economic design of the facility is based on the following parameters:
+| Case | LCOA (USD/t NH₃) | NPV at 8% (billion USD) |
+|---|---:|---:|
+| A – original AnyLogic model (8,000 h/yr, undiscounted) | — | payback year 15 |
+| B – corrected model, 2023 costs (CF 50%) | 1,398 | -12.20 |
+| C – corrected model, 2030 costs | 933 | -4.62 |
+| H – hourly ERA5, original 3 GW + 3 GW configuration | 2,166 | -16.88 |
+| D – least-cost offshore wind, 2023 | 1,731 | -12.17 |
+| D – least-cost onshore wind + PV, 2023 | 842 | -2.16 |
+| D – least-cost offshore wind, 2030 | 1,332 | -7.68 |
+| D – least-cost onshore wind + PV, 2030 | 543 | +1.21 |
 
-*   **Installed Plant Capacity ($P$)**: 3 GW (3,000,000 kW) alimented by offshore wind energy.
-*   **Annual Operating Hours ($H$)**: **8,000 hours** (due to the high-efficiency offshore wind factor in Brazil).
-*   **Ammonia Conversion Factor**: 0.0001205 metric tons of green ammonia per kW per hour.
-*   **Port Logistics Efficiency**: **96%** (reflecting a 4% logisitical loss).
-*   **Land Use Cost ($C_{\text{land}}$)**: \$15,729.24 (fixed).
+Reference ammonia price: 650 USD/t (range 520–780).
 
-### Ecuaciones Financieras / Financial Equations:
+- The original viability verdict rests on an implied 91% capacity factor, undiscounted cash flows and an underestimated
+  synthesis CAPEX; once corrected, none of 10,000 Monte Carlo runs yields a positive NPV.
+- A 67-day seasonal wind lull (2019) sets the hydrogen storage; sizing on a single typical year
+  underestimates the LCOA by 21%.
+- Onshore wind + solar PV needs 91% less hydrogen storage than offshore wind, because PV keeps producing
+  through the lull; when free to choose, the optimisation never builds offshore wind.
 
-1.  **CAPEX (Investment)**:
-    $$CAPEX = (P \times C_{\text{wind}}) + (P \times C_{\text{electrolyzer}}) + (P \times C_{\text{haber-bosch}}) + C_{\text{land}}$$
-2.  **Annual Production**:
-    $$\text{Production} = 0.0001205 \times P \times 8000 = 2,892,000\text{ t/year}$$
-3.  **Annual Exports**:
-    $$\text{Export} = 0.96 \times \text{Production} = 2,776,320\text{ t/year}$$
-4.  **OPEX (Annual Operating Cost)**:
-    $$OPEX = (2\% \times P \times C_{\text{wind}}) + (2.5\% \times P \times C_{\text{electrolyzer}}) + (1\% \times P \times C_{\text{haber-bosch}}) + (0.96 \times \text{Production})$$
-5.  **Euler Cash Flow Integration**:
-    $$FC_0 = -CAPEX$$
-    $$FC_t = FC_{t-1} + (\text{Production} \times P_{\text{selling}} - OPEX)$$
+## Repository structure
 
----
+```
+index.html                         interactive report (open in any browser)
+figuras/                           result figures used by index.html
+cuaderno_simulacion_anylogic_original.ipynb   replication notebook of the original AnyLogic model
+cuaderno_simulacion_h2v_amonia_ejecutado.ipynb  first Python version of the AnyLogic model (three scenarios)
+articulo/analisis/
+    modelo_articulo.py             all cases (A, A1, B, C, H, D), Monte Carlo, Sobol, figures and result tables
+    costos.py                      2023 and 2030 cost assumptions (IRENA 2024/2025, IEA 2024)
+    simulacion_horaria.py          ERA5 data, turbine power curves, PV model, hourly dispatch and design LPs
+    disenos.py                     least-cost design runs (Case D)
+    barridos_paralelo.py           parallel sensitivity runs of the hourly LP (Case H)
+    fig_graphical_abstract.py, fig_layout.py   auxiliary figures
+    requirements.txt
+    datos/                         ERA5 series, power curves and cached LP solutions (*.json)
+```
 
-## 🚀 Key Deliverables
+## How to run
 
-This repository contains the following components:
+```bash
+cd articulo/analisis
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python modelo_articulo.py      # regenerates results (resultados.json/.tex) and figures (articulo/figures)
+```
 
-### 1. Interactive Web Dashboard ([index.html](file:///Users/sebastianzapata/Library/CloudStorage/OneDrive-UniversidadEIA/2026-01/vaz%20uriona/index.html))
-A premium, responsive front-end dashboard detailing the model:
-*   **Multi-language switcher**: Instantly toggle between **Spanish (ES)**, **English (EN)**, and **Portuguese (PT)**.
-*   **Interactive Simulator**: Adjust CAPEX costs (wind, electrolyzer, Haber-Bosch) and selling prices in real-time via slider controls.
-*   **Real-time Charting**: View the 30-year cumulative cash flow curve and payback updates dynamically using Chart.js.
-*   **LaTeX Rendering**: Financial formulas are formatted beautifully using MathJax.
+The ten-year linear programmes are cached in `datos/*.json`, so `modelo_articulo.py` runs in seconds. To re-solve them,
+delete the corresponding cache files and run `barridos_paralelo.py` (Case H sweeps) and `disenos.py` (Case D designs);
+each LP takes about 10–40 minutes with HiGHS. The ERA5 series are downloaded from the Open-Meteo archive if the CSV files
+are missing. `fig_layout.py` additionally needs the plant layout drawing of the thesis (Figure 46), which is not included.
 
-### 2. AnyLogic Parameter Replication Notebook ([cuaderno_simulacion_anylogic_original.ipynb](file:///Users/sebastianzapata/Library/CloudStorage/OneDrive-UniversidadEIA/2026-01/vaz%20uriona/cuaderno_simulacion_anylogic_original.ipynb))
-The main Python implementation containing the entire data pipeline:
-*   **Deterministic Evaluation**: Computes the exact metrics for the original P10, P50, and P90 static scenarios.
-*   **Monte Carlo Core**: Runs 10,000 independent stochastical iterations.
-*   **Bilingual Translation**: Fully translated plots, legends, and axes in English.
+To refresh the PNG figures of the web report after re-running the model:
 
----
+```bash
+for f in fig_capex fig_cases_dcf fig_hourly fig_supply fig_mc_corrected fig_sobol fig_tornado fig_lcoa_map; do
+  pdftoppm -r 160 -png -singlefile articulo/figures/$f.pdf figuras/$f; done
+```
 
-## 📊 Monte Carlo Simulation & Scenario Selection
+## Data sources
 
-To evaluate combined uncertainty, we run **10,000 stochastical iterations** using continuous **Uniform Probability Distributions** around the base parameters:
-*   **Ammonia Selling Price**: $Uniform(520, 780)$ USD/t ($\pm 20\%$)
-*   **Wind Offshore CAPEX**: $Uniform(5300, 7170)$ USD/kW ($\pm 15\%$)
-*   **Electrolyzer CAPEX**: $Uniform(480, 720)$ USD/kW ($\pm 20\%$)
-*   **Haber-Bosch CAPEX**: $Uniform(0.0669, 0.0905)$ USD/kW ($\pm 15\%$)
-*   **Land Use Cost**: $Uniform(14156, 17302)$ USD ($\pm 10\%$)
+- Wind and irradiance: ERA5 reanalysis (Copernicus Climate Change Service) via the Open-Meteo historical API.
+- Turbines: IEA 15 MW reference turbine (offshore); Vestas V126-3.45 MW power curve from the windpowerlib/OEDB turbine
+  library (onshore).
+- Costs: IRENA *Renewable Power Generation Costs in 2023* and *in 2024*; IEA *Global Hydrogen Review 2024*;
+  ZPE Ceará price table 2025 (land lease); original thesis inputs for Case A.
+- Original model: C. Pereira Felicidade, *Projeto conceitual de uma usina de hidrogênio verde e amônia*, UFSC, 2024
+  ([repositorio.ufsc.br](https://repositorio.ufsc.br/handle/123456789/262580)).
 
-### Selection Criterias for the 3 Key Scenarios:
-From the resulting vector of Cumulative Cash Flows at **Year 30**, we extract three benchmarks:
+## Authors
 
-1.  **Worst-Case Scenario (P10)**:
-    *   *Definition*: The 10th percentile. There is a **90% probability** of achieving a final cumulative cash flow equal to or greater than this value.
-    *   *Result*: **\$13.60 Billion (USD/BRL)**.
-2.  **Average Scenario (Mean)**:
-    *   *Definition*: The arithmetic mean. Represents the expected mathematical value of the project under all combinations of risk.
-    *   *Result*: **\$23.06 Billion (USD/BRL)**.
-3.  **Best-Case Scenario (P90)**:
-    *   *Definition*: The 90th percentile. Represents the highly optimistic upper limit with only a **10% probability** of being reached or exceeded.
-    *   *Result*: **\$32.54 Billion (USD/BRL)**.
-
----
-
-## 🛠️ How to Run
-
-### Local Web Dashboard
-Simply open [index.html](file:///Users/sebastianzapata/Library/CloudStorage/OneDrive-UniversidadEIA/2026-01/vaz%20uriona/index.html) in any modern web browser. It is fully self-contained (HTML, CSS, JS) and requires no local servers or dependencies.
-
-### Jupyter Notebook
-1.  Open the folder in VS Code or Jupyter Lab.
-2.  Select the Python `.venv` virtual environment as your kernel.
-3.  Run all cells in [cuaderno_simulacion_anylogic_original.ipynb](file:///Users/sebastianzapata/Library/CloudStorage/OneDrive-UniversidadEIA/2026-01/vaz%20uriona/cuaderno_simulacion_anylogic_original.ipynb).
+Christian Pereira Felicidade, Caroline Rodrigues Vaz, Mauricio Uriona Maldonado (Universidade Federal de Santa Catarina)
+and Sebastián Zapata (Universidad EIA).

@@ -14,10 +14,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     
     <!-- MathJax CDN for LaTeX equations -->
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 
     <style>
         :root {
@@ -618,6 +618,39 @@
             margin-bottom: 1rem;
         }
 
+        /* listas por idioma (antes quedaban siempre ocultas) */
+        body.lang-active-es ul.lang-es, body.lang-active-en ul.lang-en, body.lang-active-pt ul.lang-pt {
+            display: flex !important;
+        }
+        /* modo del simulador: original (AnyLogic) o corregido (flujo descontado) */
+        .sim-orig .mode-corr, .sim-corr .mode-orig { display: none !important; }
+        .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .note-box {
+            border-left: 4px solid #f87171; background: rgba(248, 113, 113, 0.08);
+            padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 2rem; color: #e2e8f0;
+        }
+        .note-box.ok { border-left-color: var(--accent-green); background: rgba(16, 185, 129, 0.08); }
+        .text-amber { color: #fbbf24; font-weight: 600; }
+
+        /* --- Móvil: sin desbordamiento horizontal --- */
+        mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .header-container { gap: 1rem; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            .hero-title { font-size: 1.9rem !important; }
+            .highlight-container { padding: 1.25rem; }
+            .param-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .param-val { font-size: 1.3rem; }
+            .lang-selector { margin-left: 0; }
+            .equation-box { overflow-x: auto; max-width: 100%; }
+            .card { min-width: 0; max-width: 100%; }
+            mjx-container:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+            .grid-2 > * { min-width: 0; }
+        }
+
         /* --- Highlights --- */
         .highlight-container {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
@@ -647,41 +680,13 @@
             <div class="nav-wrapper">
                 <nav>
                     <ul class="nav-links">
-                        <li>
-                            <a href="#inicio">
-                                <span class="lang-es">Inicio</span>
-                                <span class="lang-en">Home</span>
-                                <span class="lang-pt">Início</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#modelo">
-                                <span class="lang-es">El Modelo</span>
-                                <span class="lang-en">The Model</span>
-                                <span class="lang-pt">O Modelo</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#determinista">
-                                <span class="lang-es">Determinista</span>
-                                <span class="lang-en">Deterministic</span>
-                                <span class="lang-pt">Determinista</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#montecarlo">
-                                <span class="lang-es">Monte Carlo</span>
-                                <span class="lang-en">Monte Carlo</span>
-                                <span class="lang-pt">Monte Carlo</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#simulador">
-                                <span class="lang-es">Simulador</span>
-                                <span class="lang-en">Simulator</span>
-                                <span class="lang-pt">Simulador</span>
-                            </a>
-                        </li>
+                        <li><a href="#inicio"><span class="lang-es">Inicio</span><span class="lang-en">Home</span><span class="lang-pt">Início</span></a></li>
+                        <li><a href="#modelo"><span class="lang-es">Modelo original</span><span class="lang-en">Original model</span><span class="lang-pt">Modelo original</span></a></li>
+                        <li><a href="#auditoria"><span class="lang-es">Auditoría</span><span class="lang-en">Audit</span><span class="lang-pt">Auditoria</span></a></li>
+                        <li><a href="#horario"><span class="lang-es">Horario</span><span class="lang-en">Hourly</span><span class="lang-pt">Horário</span></a></li>
+                        <li><a href="#suministro"><span class="lang-es">Suministro</span><span class="lang-en">Supply</span><span class="lang-pt">Suprimento</span></a></li>
+                        <li><a href="#incertidumbre"><span class="lang-es">Incertidumbre</span><span class="lang-en">Uncertainty</span><span class="lang-pt">Incerteza</span></a></li>
+                        <li><a href="#simulador"><span class="lang-es">Simulador</span><span class="lang-en">Simulator</span><span class="lang-pt">Simulador</span></a></li>
                     </ul>
                 </nav>
                 
@@ -700,70 +705,35 @@
         <div class="container">
             <div class="hero-badge">
                 <i class="fa-solid fa-chart-line"></i>
-                <span class="lang-es">Reporte e Interactive Dashboard</span>
-                <span class="lang-en">Report & Interactive Dashboard</span>
-                <span class="lang-pt">Relatório & Dashboard Interativo</span>
+                <span class="lang-es">Resultados de investigación · Reporte interactivo</span><span class="lang-en">Research results · Interactive report</span><span class="lang-pt">Resultados de pesquisa · Relatório interativo</span>
             </div>
             <h1 class="hero-title">
-                <span class="lang-es">Simulación Técnico-Económica de Hidrógeno y Amoníaco Verde en Brasil</span>
-                <span class="lang-en">Technical-Economic Simulation of Green Hydrogen & Ammonia in Brazil</span>
-                <span class="lang-pt">Simulação Técnico-Econômica de Hidrogênio e Amônia Verde no Brasil</span>
+                <span class="lang-es">¿Eólica marina o eólica en tierra y solar? Amoníaco verde de exportación desde Pecém, Brasil</span><span class="lang-en">Offshore wind or onshore wind and solar? Green ammonia export from Pecém, Brazil</span><span class="lang-pt">Eólica offshore ou eólica onshore e solar? Amônia verde de exportação a partir do Pecém, Brasil</span>
             </h1>
             <p class="hero-subtitle">
-                <span class="lang-es">Análisis de viabilidad financiera y gestión de riesgos mediante el método de Monte Carlo con 10,000 escenarios. Replicado con absoluta fidelidad a partir del modelo dinámico de AnyLogic original para una usina industrial de 3 GW.</span>
-                <span class="lang-en">Financial viability and risk management analysis using the Monte Carlo method with 10,000 scenarios. Replicated with absolute fidelity from the original AnyLogic dynamic model for a 3 GW industrial plant.</span>
-                <span class="lang-pt">Análise de viabilidade financeira e gestão de riscos utilizando o método de Monte Carlo com 10.000 cenários. Replicado com absoluta fidelidade a partir do modelo dinâmico original do AnyLogic para uma usina industrial de 3 GW.</span>
+                <span class="lang-es">Réplica y auditoría del modelo dinámico de AnyLogic de una planta de 3 GW, reevaluada con flujo de caja descontado, diez años de datos horarios ERA5 (2015–2024), optimización lineal del despacho y del diseño, costos de 2023 y 2030, Monte Carlo e índices de Sobol.</span><span class="lang-en">Replication and audit of the AnyLogic dynamic model of a 3 GW plant, reassessed with discounted cash flow, ten years of hourly ERA5 data (2015–2024), linear optimisation of dispatch and design, 2023 and 2030 costs, Monte Carlo and Sobol indices.</span><span class="lang-pt">Réplica e auditoria do modelo dinâmico do AnyLogic de uma usina de 3 GW, reavaliada com fluxo de caixa descontado, dez anos de dados horários ERA5 (2015–2024), otimização linear do despacho e do projeto, custos de 2023 e 2030, Monte Carlo e índices de Sobol.</span>
             </p>
 
             <div class="param-grid">
-                <div class="param-card">
-                    <div class="param-lbl">
-                        <span class="lang-es">Potencia Planta</span>
-                        <span class="lang-en">Plant Capacity</span>
-                        <span class="lang-pt">Potência da Usina</span>
-                    </div>
-                    <div class="param-val" style="color: var(--accent-green);">3.0 GW</div>
-                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">3,000,000 kW</div>
-                </div>
-                <div class="param-card">
-                    <div class="param-lbl">
-                        <span class="lang-es">Operación Anual</span>
-                        <span class="lang-en">Annual Operation</span>
-                        <span class="lang-pt">Operação Anual</span>
-                    </div>
-                    <div class="param-val" style="color: var(--accent-blue);">8,000 hs</div>
-                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">
-                        <span class="lang-es">Factor de Planta ~91.3%</span>
-                        <span class="lang-en">Plant Factor ~91.3%</span>
-                        <span class="lang-pt">Fator de Planta ~91.3%</span>
-                    </div>
-                </div>
-                <div class="param-card">
-                    <div class="param-lbl">
-                        <span class="lang-es">Producción Amonía</span>
-                        <span class="lang-en">Ammonia Production</span>
-                        <span class="lang-pt">Produção de Amônia</span>
-                    </div>
-                    <div class="param-val" style="color: var(--accent-teal);">2.89 M t/año</div>
-                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">
-                        <span class="lang-es">96% Exportada</span>
-                        <span class="lang-en">96% Exported</span>
-                        <span class="lang-pt">96% Exportada</span>
-                    </div>
-                </div>
-                <div class="param-card">
-                    <div class="param-lbl">
-                        <span class="lang-es">Precio de Venta Base</span>
-                        <span class="lang-en">Base Sale Price</span>
-                        <span class="lang-pt">Preço de Venda Base</span>
-                    </div>
-                    <div class="param-val" style="color: #fff;">$650 / t</div>
-                    <div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;">
-                        <span class="lang-es">Rango: $520 - $780</span>
-                        <span class="lang-en">Range: $520 - $780</span>
-                        <span class="lang-pt">Faixa: $520 - $780</span>
-                    </div>
-                </div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Modelo original (AnyLogic)</span><span class="lang-en">Original model (AnyLogic)</span><span class="lang-pt">Modelo original (AnyLogic)</span></div><div class="param-val" style="color: #f87171;">15 <span class="lang-es">años</span><span class="lang-en">years</span><span class="lang-pt">anos</span></div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">Payback simple con CF de 91.3 %: no se sostiene</span><span class="lang-en">Simple payback with a 91.3% CF: does not hold</span><span class="lang-pt">Payback simples com FC de 91,3 %: não se sustenta</span></div></div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Modelo corregido (CF 50 %, r 8 %)</span><span class="lang-en">Corrected model (CF 50%, r 8%)</span><span class="lang-pt">Modelo corrigido (FC 50 %, r 8 %)</span></div><div class="param-val" style="color: var(--accent-blue);">1,398 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">LCOA · VPN −12.20 mil M USD</span><span class="lang-en">LCOA · NPV −12.20 billion USD</span><span class="lang-pt">LCOA · VPL −12.20 bilhões USD</span></div></div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Horario ERA5 (3 GW + 3 GW)</span><span class="lang-en">Hourly ERA5 (3 GW + 3 GW)</span><span class="lang-pt">Horário ERA5 (3 GW + 3 GW)</span></div><div class="param-val" style="color: #fbbf24;">2,166 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">Una calma de 67 días fija el almacenamiento</span><span class="lang-en">A 67-day lull sets the storage</span><span class="lang-pt">Uma calmaria de 67 dias define o armazenamento</span></div></div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Eólica en tierra + FV (mínimo costo)</span><span class="lang-en">Onshore wind + PV (least cost)</span><span class="lang-pt">Eólica onshore + FV (mínimo custo)</span></div><div class="param-val" style="color: var(--accent-green);">842 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">2030: 543 USD/t · VPN +1.21 mil M</span><span class="lang-en">2030: 543 USD/t · NPV +1.21 billion</span><span class="lang-pt">2030: 543 USD/t · VPL +1.21 bilhões</span></div></div>
+            </div>
+            <p class="lang-es" style="color: var(--text-muted); font-size: 0.85rem;">Precio de referencia del amoníaco: 650 USD/t (rango 520–780). LCOA: costo nivelado del amoníaco.</p><p class="lang-en" style="color: var(--text-muted); font-size: 0.85rem;">Reference ammonia price: 650 USD/t (range 520–780). LCOA: levelised cost of ammonia.</p><p class="lang-pt" style="color: var(--text-muted); font-size: 0.85rem;">Preço de referência da amônia: 650 USD/t (faixa 520–780). LCOA: custo nivelado da amônia.</p>
+        </div>
+    </section>
+
+
+    <!-- Key findings -->
+    <section id="hallazgos" class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="highlight-container">
+                <h3 class="highlight-title"><i class="fa-solid fa-lightbulb"></i>
+                    <span class="lang-es">Hallazgos principales</span><span class="lang-en">Key findings</span><span class="lang-pt">Principais resultados</span></h3>
+                <ul class="lang-es" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li><strong>El veredicto original no se sostiene.</strong> El payback de 15 años del modelo de AnyLogic depende de un factor de capacidad implícito de 91 %, de flujos sin descontar y de un CAPEX de síntesis subestimado. Corregidos, el LCOA es 1,398 USD/t y ninguna de 10,000 corridas de Monte Carlo da VPN positivo.</li><li><strong>Las calmas estacionales mandan.</strong> Diez años de ERA5 confirman un factor de capacidad marino de 50.5 %, pero una calma de 67 días en 2019 fija el almacenamiento de hidrógeno. Con operación horaria el LCOA sube a 2,166 USD/t; diseñar con un solo año típico lo subestima en 21 %.</li><li><strong>La fuente de energía decide.</strong> Para 1 Mt/año, el diseño de mínimo costo cuesta 1,731 USD/t con eólica marina y 842 USD/t con eólica en tierra + solar FV, que produce durante la calma y necesita 91 % menos almacenamiento. Cuando el modelo puede elegir, nunca construye eólica marina.</li><li><strong>Competitividad en 2030.</strong> Con costos de 2030, eólica en tierra + FV alcanza 543 USD/t y un VPN positivo (+1.21 mil M USD, TIR 10.7 %), mientras la opción marina queda en 1,332 USD/t.</li></ul>
+<ul class="lang-en" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li><strong>The original verdict does not hold.</strong> The 15-year payback of the AnyLogic model rests on an implied 91% capacity factor, undiscounted cash flows and an underestimated synthesis CAPEX. Once corrected, the LCOA is 1,398 USD/t and none of 10,000 Monte Carlo runs yields a positive NPV.</li><li><strong>Seasonal lulls govern the design.</strong> Ten years of ERA5 confirm an offshore capacity factor of 50.5%, but a 67-day lull in 2019 sets the hydrogen storage. With hourly operation the LCOA rises to 2,166 USD/t; sizing on a single typical year underestimates it by 21%.</li><li><strong>The supply decides.</strong> For 1 Mt/yr, the least-cost design costs 1,731 USD/t with offshore wind and 842 USD/t with onshore wind + solar PV, which keeps producing through the lull and needs 91% less storage. When free to choose, the model never builds offshore wind.</li><li><strong>Competitiveness by 2030.</strong> With 2030 costs, onshore wind + PV reaches 543 USD/t and a positive NPV (+1.21 billion USD, IRR 10.7%), whereas the offshore option remains at 1,332 USD/t.</li></ul>
+<ul class="lang-pt" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li><strong>O veredito original não se sustenta.</strong> O payback de 15 anos do modelo do AnyLogic depende de um fator de capacidade implícito de 91 %, de fluxos não descontados e de um CAPEX de síntese subestimado. Corrigidos, o LCOA é 1,398 USD/t e nenhuma de 10.000 rodadas de Monte Carlo dá VPL positivo.</li><li><strong>As calmarias sazonais mandam.</strong> Dez anos de ERA5 confirmam um fator de capacidade offshore de 50.5 %, mas uma calmaria de 67 dias em 2019 define o armazenamento de hidrogênio. Com operação horária o LCOA sobe para 2,166 USD/t; dimensionar com um único ano típico o subestima em 21 %.</li><li><strong>A fonte de energia decide.</strong> Para 1 Mt/ano, o projeto de mínimo custo custa 1,731 USD/t com eólica offshore e 842 USD/t com eólica onshore + solar FV, que produz durante a calmaria e precisa de 91 % menos armazenamento. Quando pode escolher, o modelo nunca constrói eólica offshore.</li><li><strong>Competitividade em 2030.</strong> Com custos de 2030, eólica onshore + FV atinge 543 USD/t e VPL positivo (+1.21 bilhões USD, TIR 10.7 %), enquanto a opção offshore fica em 1,332 USD/t.</li></ul>
             </div>
         </div>
     </section>
@@ -772,9 +742,9 @@
     <section id="modelo" class="section">
         <div class="container">
             <h2 class="section-title">
-                <span class="lang-es">1. Explicación del Modelo Técnico-Económico</span>
-                <span class="lang-en">1. Technical-Economic Model Explanation</span>
-                <span class="lang-pt">1. Explicação do Modelo Técnico-Econômico</span>
+                <span class="lang-es">1. Modelo original: réplica exacta de AnyLogic</span>
+                <span class="lang-en">1. Original model: exact AnyLogic replication</span>
+                <span class="lang-pt">1. Modelo original: réplica exata do AnyLogic</span>
             </h2>
             
             <div class="grid-2">
@@ -896,10 +866,11 @@
     <section id="determinista" class="section" style="background-color: rgba(19, 26, 38, 0.5);">
         <div class="container">
             <h2 class="section-title">
-                <span class="lang-es">2. Resultados Deterministas (Fijados por Escenario)</span>
-                <span class="lang-en">2. Deterministic Results (Fixed by Scenario)</span>
-                <span class="lang-pt">2. Resultados Deterministas (Fixados por Cenário)</span>
+                <span class="lang-es">2. Modelo original: escenarios deterministas</span>
+                <span class="lang-en">2. Original model: deterministic scenarios</span>
+                <span class="lang-pt">2. Modelo original: cenários deterministas</span>
             </h2>
+            <div class="note-box"><span class="lang-es"><strong>Nota:</strong> esta sección y la siguiente reproducen el modelo original sin cambios (8,000 h/año, sin descuento). Los escenarios «P10/P90» combinan todos los extremos a la vez, por lo que no son percentiles. La sección 4 explica por qué la conclusión de viabilidad no se sostiene.</span><span class="lang-en"><strong>Note:</strong> this section and the next reproduce the original model unchanged (8,000 h/yr, undiscounted). The “P10/P90” scenarios combine all bounds at once, so they are not percentiles. Section 4 explains why the viability conclusion does not hold.</span><span class="lang-pt"><strong>Nota:</strong> esta seção e a seguinte reproduzem o modelo original sem alterações (8.000 h/ano, sem desconto). Os cenários «P10/P90» combinam todos os extremos ao mesmo tempo, portanto não são percentis. A seção 4 explica por que a conclusão de viabilidade não se sustenta.</span></div>
             <p style="color: var(--text-muted); max-width: 900px; margin-bottom: 2.5rem;">
                 <span class="lang-es">Antes de correr la simulación de Monte Carlo, se ejecutó una simulación estática para tres escenarios fijos utilizando los parámetros exactos provistos en el archivo `.alp`. Estos tres escenarios definen los límites superiores, esperados e inferiores de mercado:</span>
                 <span class="lang-en">Before running the Monte Carlo simulation, a static simulation was executed for three fixed scenarios using the exact parameters provided in the `.alp` file. These three scenarios define the upper, expected, and lower bounds of the market:</span>
@@ -1064,9 +1035,9 @@
     <section id="montecarlo" class="section">
         <div class="container">
             <h2 class="section-title">
-                <span class="lang-es">3. Simulación de Monte Carlo (10,000 Escenarios)</span>
-                <span class="lang-en">3. Monte Carlo Simulation (10,000 Scenarios)</span>
-                <span class="lang-pt">3. Simulação de Monte Carlo (10.000 Cenários)</span>
+                <span class="lang-es">3. Modelo original: Monte Carlo (10,000 escenarios)</span>
+                <span class="lang-en">3. Original model: Monte Carlo (10,000 scenarios)</span>
+                <span class="lang-pt">3. Modelo original: Monte Carlo (10.000 cenários)</span>
             </h2>
             
             <div class="highlight-container">
@@ -1271,28 +1242,149 @@
         </div>
     </section>
 
+
+    <!-- Audit and corrected model -->
+    <section id="auditoria" class="section" style="background-color: rgba(19, 26, 38, 0.5);">
+        <div class="container">
+            <h2 class="section-title"><span class="lang-es">4. Auditoría y modelo corregido</span><span class="lang-en">4. Audit and corrected model</span><span class="lang-pt">4. Auditoria e modelo corrigido</span></h2>
+            <p class="lang-es" style="color: var(--text-muted); max-width: 900px; margin-bottom: 2rem;">La auditoría del modelo original encontró seis problemas. Los dos más importantes son las horas de operación (8,000 h equivalen a un factor de capacidad de 91.3 %, propio de una central térmica, no de un parque eólico) y el CAPEX de la síntesis de amoníaco, que se ingresó sin multiplicar por las horas anuales, de modo que toda la planta ASU + Haber-Bosch costaba apenas 236,100 USD.</p><p class="lang-en" style="color: var(--text-muted); max-width: 900px; margin-bottom: 2rem;">The audit of the original model found six issues. The two most consequential are the operating hours (8,000 h imply a 91.3% capacity factor, typical of a thermal plant, not of a wind farm) and the ammonia-synthesis CAPEX, which was entered without multiplying by the annual hours, so the whole ASU + Haber-Bosch plant cost only 236,100 USD.</p><p class="lang-pt" style="color: var(--text-muted); max-width: 900px; margin-bottom: 2rem;">A auditoria do modelo original encontrou seis problemas. Os dois mais importantes são as horas de operação (8.000 h equivalem a um fator de capacidade de 91,3 %, típico de uma usina térmica, não de um parque eólico) e o CAPEX da síntese de amônia, inserido sem multiplicar pelas horas anuais, de modo que toda a planta ASU + Haber-Bosch custava apenas 236,100 USD.</p>
+            <div class="table-responsive" style="margin-bottom: 3rem;">
+                <table>
+                    <thead><tr><th><span class="lang-es">Ítem</span><span class="lang-en">Item</span><span class="lang-pt">Item</span></th><th><span class="lang-es">Modelo original (A)</span><span class="lang-en">Original model (A)</span><span class="lang-pt">Modelo original (A)</span></th><th><span class="lang-es">Modelo corregido (B)</span><span class="lang-en">Corrected model (B)</span><span class="lang-pt">Modelo corrigido (B)</span></th></tr></thead>
+                    <tbody>
+<tr><td><strong><span class="lang-es">Horas de operación</span><span class="lang-en">Operating hours</span><span class="lang-pt">Horas de operação</span></strong></td><td class="text-red"><span class="lang-es">8,000 h (CF 91.3 %)</span><span class="lang-en">8,000 h (CF 91.3%)</span><span class="lang-pt">8.000 h (FC 91,3 %)</span></td><td class="text-green"><span class="lang-es">CF 50 % (4,380 h); ERA5 horario: 50.5 %</span><span class="lang-en">CF 50% (4,380 h); hourly ERA5: 50.5%</span><span class="lang-pt">FC 50 % (4.380 h); ERA5 horário: 50.5 %</span></td></tr>
+<tr><td><strong><span class="lang-es">CAPEX ASU + Haber-Bosch</span><span class="lang-en">ASU + Haber-Bosch CAPEX</span><span class="lang-pt">CAPEX ASU + Haber-Bosch</span></strong></td><td class="text-red"><span class="lang-es">0.0787 USD/kW × P = 236,100 USD</span><span class="lang-en">0.0787 USD/kW × P = 236,100 USD</span><span class="lang-pt">0,0787 USD/kW × P = 236,100 USD</span></td><td class="text-green"><span class="lang-es">654.7 USD por t/año de capacidad (0.95 mil M USD)</span><span class="lang-en">654.7 USD per t/yr of capacity (0.95 billion USD)</span><span class="lang-pt">654,7 USD por t/ano de capacidade (0.95 bilhões USD)</span></td></tr>
+<tr><td><strong><span class="lang-es">Electricidad auxiliar</span><span class="lang-en">Auxiliary electricity</span><span class="lang-pt">Eletricidade auxiliar</span></strong></td><td class="text-red"><span class="lang-es">No incluida</span><span class="lang-en">Not included</span><span class="lang-pt">Não incluída</span></td><td class="text-green"><span class="lang-es">0.70 kWh/kg NH₃ (ASU y lazo de síntesis)</span><span class="lang-en">0.70 kWh/kg NH₃ (ASU and synthesis loop)</span><span class="lang-pt">0,70 kWh/kg NH₃ (ASU e laço de síntese)</span></td></tr>
+<tr><td><strong><span class="lang-es">Valor del dinero</span><span class="lang-en">Time value of money</span><span class="lang-pt">Valor do dinheiro</span></strong></td><td class="text-red"><span class="lang-es">Sin descuento; payback simple</span><span class="lang-en">Undiscounted; simple payback</span><span class="lang-pt">Sem desconto; payback simples</span></td><td class="text-green"><span class="lang-es">Tasa de 8 %; VPN, TIR, LCOA, LCOH</span><span class="lang-en">8% rate; NPV, IRR, LCOA, LCOH</span><span class="lang-pt">Taxa de 8 %; VPL, TIR, LCOA, LCOH</span></td></tr>
+<tr><td><strong><span class="lang-es">Reemplazo de stacks</span><span class="lang-en">Stack replacement</span><span class="lang-pt">Substituição de stacks</span></strong></td><td class="text-red"><span class="lang-es">No incluido</span><span class="lang-en">Not included</span><span class="lang-pt">Não incluída</span></td><td class="text-green"><span class="lang-es">35 % del CAPEX del electrolizador cada 80,000 h</span><span class="lang-en">35% of electrolyser CAPEX every 80,000 h</span><span class="lang-pt">35 % do CAPEX do eletrolisador a cada 80.000 h</span></td></tr>
+<tr><td><strong><span class="lang-es">Base de costos</span><span class="lang-en">Cost basis</span><span class="lang-pt">Base de custos</span></strong></td><td class="text-red"><span class="lang-es">Eólica marina 6,235 USD/kW; electrolizador 600 USD/kW</span><span class="lang-en">Offshore wind 6,235 USD/kW; electrolyser 600 USD/kW</span><span class="lang-pt">Eólica offshore 6.235 USD/kW; eletrolisador 600 USD/kW</span></td><td class="text-green"><span class="lang-es">2023: eólica marina 3,138 USD/kW; electrolizador instalado 2,160 USD/kW (IRENA 2024, IEA 2024)</span><span class="lang-en">2023: offshore wind 3,138 USD/kW; installed electrolyser 2,160 USD/kW (IRENA 2024, IEA 2024)</span><span class="lang-pt">2023: eólica offshore 3.138 USD/kW; eletrolisador instalado 2.160 USD/kW (IRENA 2024, IEA 2024)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-table" style="color: var(--accent-teal); margin-right: 0.5rem;"></i>
+                <span class="lang-es">Resultados por caso</span><span class="lang-en">Results by case</span><span class="lang-pt">Resultados por caso</span></h3>
+            <p class="lang-es" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">CAPEX y VPN en miles de millones de USD; VPN a 8 %; precio 650 USD/t. A: modelo original sin descuento. B y C: factor de capacidad promedio de 50 %. H y D: series horarias ERA5 2015–2024 con almacenamiento de H₂. D: diseño de mínimo costo para 1 Mt/año. En verde, LCOA por debajo del precio.</p><p class="lang-en" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">CAPEX and NPV in billion USD; NPV at 8%; price 650 USD/t. A: original undiscounted model. B and C: 50% average capacity factor. H and D: hourly ERA5 series 2015–2024 with H₂ storage. D: least-cost design for 1 Mt/yr. Green: LCOA below the price.</p><p class="lang-pt" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">CAPEX e VPL em bilhões de USD; VPL a 8 %; preço 650 USD/t. A: modelo original sem desconto. B e C: fator de capacidade médio de 50 %. H e D: séries horárias ERA5 2015–2024 com armazenamento de H₂. D: projeto de mínimo custo para 1 Mt/ano. Em verde, LCOA abaixo do preço.</p>
+            <div class="table-responsive" style="margin-bottom: 2rem;">
+                <table>
+                    <thead><tr><th><span class="lang-es">Caso</span><span class="lang-en">Case</span><span class="lang-pt">Caso</span></th><th><span class="lang-es">CAPEX</span><span class="lang-en">CAPEX</span><span class="lang-pt">CAPEX</span></th><th><span class="lang-es">NH₃ (Mt/año)</span><span class="lang-en">NH₃ (Mt/yr)</span><span class="lang-pt">NH₃ (Mt/ano)</span></th><th><span class="lang-es">VPN</span><span class="lang-en">NPV</span><span class="lang-pt">VPL</span></th><th><span class="lang-es">TIR (%)</span><span class="lang-en">IRR (%)</span><span class="lang-pt">TIR (%)</span></th><th><span class="lang-es">LCOA (USD/t)</span><span class="lang-en">LCOA (USD/t)</span><span class="lang-pt">LCOA (USD/t)</span></th></tr></thead>
+                    <tbody>
+<tr><td><span class="lang-es">A — modelo original</span><span class="lang-en">A — original model</span><span class="lang-pt">A — modelo original</span></td><td>20.51</td><td>2.89</td><td colspan="3"><span class="lang-es">payback año 15</span><span class="lang-en">payback year 15</span><span class="lang-pt">payback ano 15</span></td></tr>
+<tr><td><span class="lang-es">A1 — CAPEX Haber-Bosch corregido</span><span class="lang-en">A1 — Haber-Bosch CAPEX corrected</span><span class="lang-pt">A1 — CAPEX Haber-Bosch corrigido</span></td><td>22.39</td><td>2.89</td><td colspan="3"><span class="lang-es">payback año 16</span><span class="lang-en">payback year 16</span><span class="lang-pt">payback ano 16</span></td></tr>
+<tr><td><span class="lang-es">B — corregido, insumos originales</span><span class="lang-en">B — corrected, original inputs</span><span class="lang-pt">B — corrigido, insumos originais</span></td><td>21.45</td><td>1.45</td><td><span class="text-red">−14.85</span></td><td>−1.3</td><td class="text-red">1,560</td></tr>
+<tr><td><span class="lang-es">B — corregido, costos 2023</span><span class="lang-en">B — corrected, 2023 costs</span><span class="lang-pt">B — corrigido, custos 2023</span></td><td>16.84</td><td>1.45</td><td><span class="text-red">−12.20</span></td><td>−2.4</td><td class="text-red">1,398</td></tr>
+<tr><td><span class="lang-es">C — costos 2030</span><span class="lang-en">C — 2030 costs</span><span class="lang-pt">C — custos 2030</span></td><td>10.78</td><td>1.45</td><td><span class="text-red">−4.62</span></td><td>2.8</td><td class="text-red">933</td></tr>
+<tr><td><span class="lang-es">H — horario 3 + 3 GW, 2023</span><span class="lang-en">H — hourly 3 + 3 GW, 2023</span><span class="lang-pt">H — horário 3 + 3 GW, 2023</span></td><td>18.31</td><td>0.99</td><td><span class="text-red">−16.88</span></td><td>−8.1</td><td class="text-red">2,166</td></tr>
+<tr><td><span class="lang-es">H — horario 3 + 3 GW, 2030</span><span class="lang-en">H — hourly 3 + 3 GW, 2030</span><span class="lang-pt">H — horário 3 + 3 GW, 2030</span></td><td>—</td><td>0.99</td><td><span class="text-red">−9.59</span></td><td>−3.2</td><td class="text-red">1,512</td></tr>
+<tr><td><span class="lang-es">D — eólica marina, 2023</span><span class="lang-en">D — offshore wind, 2023</span><span class="lang-pt">D — eólica offshore, 2023</span></td><td>14.45</td><td>1.00</td><td><span class="text-red">−12.17</span></td><td>−6.1</td><td class="text-red">1,731</td></tr>
+<tr><td><span class="lang-es">D — eólica en tierra + FV, 2023</span><span class="lang-en">D — onshore wind + PV, 2023</span><span class="lang-pt">D — eólica onshore + FV, 2023</span></td><td>7.21</td><td>1.00</td><td><span class="text-red">−2.16</span></td><td>4.5</td><td class="text-red">842</td></tr>
+<tr><td><span class="lang-es">D — eólica marina, 2030</span><span class="lang-en">D — offshore wind, 2030</span><span class="lang-pt">D — eólica offshore, 2030</span></td><td>10.93</td><td>1.00</td><td><span class="text-red">−7.68</span></td><td>−1.8</td><td class="text-red">1,332</td></tr>
+<tr><td><span class="lang-es">D — eólica en tierra + FV, 2030</span><span class="lang-en">D — onshore wind + PV, 2030</span><span class="lang-pt">D — eólica onshore + FV, 2030</span></td><td>4.66</td><td>1.00</td><td><span class="text-green">1.21</span></td><td>10.7</td><td class="text-green">543</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="lang-es" style="color: var(--text-muted); margin-bottom: 1.25rem;">Con 50 % de factor de capacidad y consumo auxiliar, la planta produce 1.45 Mt/año, la mitad de lo estimado originalmente. El ingreso apenas supera el OPEX, así que la inversión no se recupera en 30 años ni siquiera sin descuento. Incluso con los costos originales, el modelo corregido da un LCOA de 1,560 USD/t: la reversión del veredicto no depende de la actualización de costos.</p><p class="lang-en" style="color: var(--text-muted); margin-bottom: 1.25rem;">With a 50% capacity factor and auxiliary consumption, the plant produces 1.45 Mt/yr, half of the original estimate. Revenue barely exceeds OPEX, so the investment is not recovered within 30 years even without discounting. Even with the original cost inputs, the corrected model gives an LCOA of 1,560 USD/t: the reversal does not depend on the cost update.</p><p class="lang-pt" style="color: var(--text-muted); margin-bottom: 1.25rem;">Com 50 % de fator de capacidade e consumo auxiliar, a usina produz 1.45 Mt/ano, metade do estimado originalmente. A receita mal supera o OPEX, então o investimento não é recuperado em 30 anos nem mesmo sem desconto. Mesmo com os custos originais, o modelo corrigido dá um LCOA de 1,560 USD/t: a reversão do veredito não depende da atualização de custos.</p>
+            <div class="image-gallery">
+                <div class="img-container"><img src="figuras/fig_capex.png" alt="CAPEX breakdown by case (billion USD)." loading="lazy"><div class="img-caption"><span class="lang-es">Estructura del CAPEX por caso (miles de millones USD).</span><span class="lang-en">CAPEX breakdown by case (billion USD).</span><span class="lang-pt">Estrutura do CAPEX por caso (bilhões USD).</span></div></div>
+                <div class="img-container"><img src="figuras/fig_cases_dcf.png" alt="Cumulative discounted cash flow (8%); the step in year 19 is the stack replacement." loading="lazy"><div class="img-caption"><span class="lang-es">Flujo de caja descontado acumulado (8 %); el escalón del año 19 es el reemplazo de stacks.</span><span class="lang-en">Cumulative discounted cash flow (8%); the step in year 19 is the stack replacement.</span><span class="lang-pt">Fluxo de caixa descontado acumulado (8 %); o degrau do ano 19 é a substituição de stacks.</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hourly simulation -->
+    <section id="horario" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="lang-es">5. Simulación horaria con diez años de ERA5</span><span class="lang-en">5. Hourly simulation with ten years of ERA5</span><span class="lang-pt">5. Simulação horária com dez anos de ERA5</span></h2>
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div>
+                    <p class="lang-es" style="color: var(--text-muted); margin-bottom: 1.25rem;">La velocidad del viento horaria 2015–2024 (ERA5, celda a ~30 km de Pecém) se llevó a 150 m de altura y se convirtió en potencia con la turbina de referencia IEA 15 MW. El factor de capacidad neto es 50.5 % (de 45.7 % en 2018 a 56.1 % en 2015), con una fuerte estacionalidad: 17 % en marzo y 81 % en septiembre.</p><p class="lang-en" style="color: var(--text-muted); margin-bottom: 1.25rem;">Hourly wind speeds for 2015–2024 (ERA5, cell ~30 km off Pecém) were extrapolated to 150 m and converted to power with the IEA 15 MW reference turbine. The net capacity factor is 50.5% (from 45.7% in 2018 to 56.1% in 2015), with strong seasonality: 17% in March and 81% in September.</p><p class="lang-pt" style="color: var(--text-muted); margin-bottom: 1.25rem;">A velocidade do vento horária 2015–2024 (ERA5, célula a ~30 km do Pecém) foi extrapolada para 150 m e convertida em potência com a turbina de referência IEA 15 MW. O fator de capacidade líquido é 50.5 % (de 45.7 % em 2018 a 56.1 % em 2015), com forte sazonalidade: 17 % em março e 81 % em setembro.</p>
+                    <p class="lang-es" style="color: var(--text-muted); margin-bottom: 1.25rem;">Un programa lineal dimensiona el lazo de síntesis y el almacenamiento de H₂ y despacha la planta hora a hora. El diseño lo dicta la calma del 13 de febrero al 21 de abril de 2019 (67 días con factor de capacidad de 8 %): hacen falta 3.3 kt de H₂ (144 h de síntesis), se recorta 32.5 % de la energía eólica y el LCOA sube a 2,166 USD/t, 56.5 % por encima del modelo promedio.</p><p class="lang-en" style="color: var(--text-muted); margin-bottom: 1.25rem;">A linear programme sizes the synthesis loop and the H₂ storage and dispatches the plant hour by hour. The design is dictated by the lull from 13 February to 21 April 2019 (67 days at a 8% capacity factor): 3.3 kt of H₂ storage (144 h of synthesis) are needed, 32.5% of the wind energy is curtailed and the LCOA rises to 2,166 USD/t, 56.5% above the average-based model.</p><p class="lang-pt" style="color: var(--text-muted); margin-bottom: 1.25rem;">Um programa linear dimensiona o laço de síntese e o armazenamento de H₂ e despacha a usina hora a hora. O projeto é ditado pela calmaria de 13 de fevereiro a 21 de abril de 2019 (67 dias com fator de capacidade de 8 %): são necessários 3.3 kt de H₂ (144 h de síntese), corta-se 32.5 % da energia eólica e o LCOA sobe para 2,166 USD/t, 56.5 % acima do modelo médio.</p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem; color: #fff;"><i class="fa-solid fa-sliders" style="color: var(--accent-green); margin-right: 0.5rem;"></i>
+                        <span class="lang-es">Palancas de diseño</span><span class="lang-en">Design levers</span><span class="lang-pt">Alavancas de projeto</span></h3>
+                    <ul class="lang-es" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li>Diseñar con un solo año típico (2023) omite la calma: LCOA 1,714 USD/t, 21 % por debajo del diseño de diez años.</li><li>Un lazo de síntesis flexible (carga mínima de 10 %) reduce el LCOA a 1,480 USD/t; uno convencional (60 %) lo lleva a 4,864 USD/t.</li><li>Con 1.2 GW de electrólisis (en lugar de 3 GW) el LCOA llega a su mínimo de 1,836 USD/t.</li><li>Ninguna de estas opciones acerca el LCOA al precio de 650 USD/t.</li></ul>
+<ul class="lang-en" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li>Sizing on a single typical year (2023) misses the lull: LCOA 1,714 USD/t, 21% below the ten-year design.</li><li>A flexible synthesis loop (10% minimum load) lowers the LCOA to 1,480 USD/t; a conventional one (60%) raises it to 4,864 USD/t.</li><li>With 1.2 GW of electrolysis (instead of 3 GW) the LCOA reaches its minimum of 1,836 USD/t.</li><li>None of these options brings the LCOA close to the 650 USD/t price.</li></ul>
+<ul class="lang-pt" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li>Dimensionar com um único ano típico (2023) ignora a calmaria: LCOA 1,714 USD/t, 21 % abaixo do projeto de dez anos.</li><li>Um laço de síntese flexível (carga mínima de 10 %) reduz o LCOA para 1,480 USD/t; um convencional (60 %) o eleva para 4,864 USD/t.</li><li>Com 1.2 GW de eletrólise (em vez de 3 GW) o LCOA atinge seu mínimo de 1,836 USD/t.</li><li>Nenhuma dessas opções aproxima o LCOA do preço de 650 USD/t.</li></ul>
+                </div>
+            </div>
+            <div class="img-container">
+                <img src="figuras/fig_hourly.png" alt="Hourly simulation" loading="lazy">
+                <div class="img-caption"><span class="lang-es">(a) Factor de capacidad mensual; (b, c) despacho óptimo en 2019 (sombreado: calma crítica); (d) LCOA según la carga mínima del lazo de síntesis.</span><span class="lang-en">(a) Monthly capacity factor; (b, c) optimal dispatch in 2019 (shaded: critical lull); (d) LCOA versus the minimum load of the synthesis loop.</span><span class="lang-pt">(a) Fator de capacidade mensal; (b, c) despacho ótimo em 2019 (sombreado: calmaria crítica); (d) LCOA conforme a carga mínima do laço de síntese.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Least-cost supply -->
+    <section id="suministro" class="section" style="background-color: rgba(19, 26, 38, 0.5);">
+        <div class="container">
+            <h2 class="section-title"><span class="lang-es">6. ¿Qué fuente de energía conviene? Diseño de mínimo costo</span><span class="lang-en">6. Which supply? Least-cost design</span><span class="lang-pt">6. Qual fonte de energia? Projeto de mínimo custo</span></h2>
+            <p class="lang-es" style="color: var(--text-muted); max-width: 900px; margin-bottom: 2rem;">Un segundo programa lineal, sobre los mismos diez años, dimensiona a la vez la generación, el electrolizador, la síntesis y el almacenamiento para producir 1 Mt/año de amoníaco al menor costo. Se comparan eólica marina sola, eólica en tierra + solar FV y un híbrido que puede construir las tres, con costos de 2023 y 2030. La eólica marina y la terrestre siguen el mismo régimen de alisios (ambas caen a ~20 % en marzo–abril), mientras la solar FV es estable (18.9 %) y produce justo durante la calma.</p><p class="lang-en" style="color: var(--text-muted); max-width: 900px; margin-bottom: 2rem;">A second linear programme, over the same ten years, sizes generation, electrolyser, synthesis and storage simultaneously to produce 1 Mt/yr of ammonia at least cost. Offshore wind alone, onshore wind + solar PV and a hybrid that may build all three are compared with 2023 and 2030 costs. Offshore and onshore wind follow the same trade-wind regime (both fall to ~20% in March–April), whereas solar PV is steady (18.9%) and produces precisely during the lull.</p><p class="lang-pt" style="color: var(--text-muted); max-width: 900px; margin-bottom: 2rem;">Um segundo programa linear, sobre os mesmos dez anos, dimensiona ao mesmo tempo a geração, o eletrolisador, a síntese e o armazenamento para produzir 1 Mt/ano de amônia ao menor custo. Comparam-se eólica offshore sozinha, eólica onshore + solar FV e um híbrido que pode construir as três, com custos de 2023 e 2030. A eólica offshore e a onshore seguem o mesmo regime de alísios (ambas caem para ~20 % em março–abril), enquanto a solar FV é estável (18.9 %) e produz justamente durante a calmaria.</p>
+            <div class="param-grid">
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Eólica marina, 2023</span><span class="lang-en">Offshore wind, 2023</span><span class="lang-pt">Eólica offshore, 2023</span></div><div class="param-val" style="color: var(--accent-blue);">1,731 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">2.39 GW eólica · 1.39 GW electrólisis · 6.22 kt H₂</span><span class="lang-en">2.39 GW wind · 1.39 GW electrolysis · 6.22 kt H₂</span><span class="lang-pt">2.39 GW eólica · 1.39 GW eletrólise · 6.22 kt H₂</span></div></div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Eólica en tierra + FV, 2023</span><span class="lang-en">Onshore wind + PV, 2023</span><span class="lang-pt">Eólica onshore + FV, 2023</span></div><div class="param-val" style="color: var(--accent-green);">842 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">2.16 GW eólica + 1.39 GW FV · 1.25 GW electrólisis · 0.57 kt H₂</span><span class="lang-en">2.16 GW wind + 1.39 GW PV · 1.25 GW electrolysis · 0.57 kt H₂</span><span class="lang-pt">2.16 GW eólica + 1.39 GW FV · 1.25 GW eletrólise · 0.57 kt H₂</span></div></div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Eólica marina, 2030</span><span class="lang-en">Offshore wind, 2030</span><span class="lang-pt">Eólica offshore, 2030</span></div><div class="param-val" style="color: #94a3b8;">1,332 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">VPN −7.68 mil M USD</span><span class="lang-en">NPV −7.68 billion USD</span><span class="lang-pt">VPL −7.68 bilhões USD</span></div></div>
+                <div class="param-card"><div class="param-lbl"><span class="lang-es">Eólica en tierra + FV, 2030</span><span class="lang-en">Onshore wind + PV, 2030</span><span class="lang-pt">Eólica onshore + FV, 2030</span></div><div class="param-val" style="color: var(--accent-teal);">543 USD/t</div><div class="param-lbl" style="font-size: 0.7rem; margin-top: 0.25rem;"><span class="lang-es">VPN +1.21 mil M USD · TIR 10.7 %</span><span class="lang-en">NPV +1.21 billion USD · IRR 10.7%</span><span class="lang-pt">VPL +1.21 bilhões USD · TIR 10.7 %</span></div></div>
+            </div>
+            <ul class="lang-es" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li>La opción en tierra cuesta 51 % menos que la marina optimizada: su electricidad es más barata (~26 USD/MWh eólica en tierra y ~47 USD/MWh FV, frente a ~84 USD/MWh marina) y la FV cubre la calma, con 91 % menos almacenamiento.</li><li>Cuando el modelo puede construir las tres fuentes, elige 0.00 GW de eólica marina, tanto con costos de 2023 como de 2030.</li><li>La serie eólica en tierra de ERA5 se corrigió para un factor de capacidad de 50 % (promedio de los parques brasileños); sin esa corrección (35 %) la opción en tierra aún cuesta 979 USD/t.</li><li>La transmisión y el terreno en tierra no se costearon; para igualar a la opción marina tendrían que sumar 10.0 mil M USD de inversión (~2,819 USD por kW instalado).</li></ul>
+<ul class="lang-en" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li>The onshore option costs 51% less than the optimised offshore design: its electricity is cheaper (~26 USD/MWh onshore wind and ~47 USD/MWh PV, against ~84 USD/MWh offshore) and PV covers the lull, with 91% less storage.</li><li>When the model may build all three sources, it chooses 0.00 GW of offshore wind, with both 2023 and 2030 costs.</li><li>The onshore ERA5 wind series was bias-corrected to a 50% capacity factor (Brazilian fleet average); without that correction (35%) the onshore option still costs 979 USD/t.</li><li>Onshore transmission and land were not costed; to match the offshore option they would have to add 10.0 billion USD of investment (~2,819 USD per installed kW).</li></ul>
+<ul class="lang-pt" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li>A opção onshore custa 51 % menos que a offshore otimizada: sua eletricidade é mais barata (~26 USD/MWh eólica onshore e ~47 USD/MWh FV, contra ~84 USD/MWh offshore) e a FV cobre a calmaria, com 91 % menos armazenamento.</li><li>Quando o modelo pode construir as três fontes, escolhe 0.00 GW de eólica offshore, tanto com custos de 2023 quanto de 2030.</li><li>A série eólica onshore do ERA5 foi corrigida para um fator de capacidade de 50 % (média dos parques brasileiros); sem essa correção (35 %) a opção onshore ainda custa 979 USD/t.</li><li>A transmissão e o terreno onshore não foram custeados; para igualar a opção offshore teriam de somar 10.0 bilhões USD de investimento (~2,819 USD por kW instalado).</li></ul>
+            <div class="img-container">
+                <img src="figuras/fig_supply.png" alt="Least-cost supply" loading="lazy">
+                <div class="img-caption"><span class="lang-es">(a) Recurso mensual; (b) nivel diario de almacenamiento de H₂ en el año de la calma; (c) LCOA por componente con costos actuales y 2030; (d) balance energético por tonelada de amoníaco.</span><span class="lang-en">(a) Monthly resource; (b) daily H₂ storage level in the lull year; (c) LCOA by component with current and 2030 costs; (d) energy balance per tonne of ammonia.</span><span class="lang-pt">(a) Recurso mensal; (b) nível diário de armazenamento de H₂ no ano da calmaria; (c) LCOA por componente com custos atuais e 2030; (d) balanço energético por tonelada de amônia.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Uncertainty -->
+    <section id="incertidumbre" class="section">
+        <div class="container">
+            <h2 class="section-title"><span class="lang-es">7. Incertidumbre y sensibilidad (modelo corregido)</span><span class="lang-en">7. Uncertainty and sensitivity (corrected model)</span><span class="lang-pt">7. Incerteza e sensibilidade (modelo corrigido)</span></h2>
+            <ul class="lang-es" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li><strong>Monte Carlo (10,000 corridas, costos 2023):</strong> ninguna da VPN positivo; el LCOA va de 1,143 a 1,683 USD/t (P10–P90), por encima del rango de precios de 520–780 USD/t. Con costos de 2030, la probabilidad de VPN positivo es 2.5 %.</li><li><strong>Índices de Sobol (VPN):</strong> CAPEX eólico (S<sub>T</sub> = 0.32), CAPEX del electrolizador (0.26) y precio del amoníaco (0.25) pesan parecido, seguidos del factor de capacidad (0.12). Para el LCOA dominan el factor de capacidad (0.38) y la tasa de descuento (0.28).</li><li><strong>Ruta a la viabilidad con eólica marina:</strong> con el costo actual del electrolizador, 650 USD/t no se alcanza con ningún CAPEX eólico positivo; con el electrolizador de 2030 haría falta ~775 USD/kW, muy por debajo de la proyección de IRENA (2,316 USD/kW).</li></ul>
+<ul class="lang-en" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li><strong>Monte Carlo (10,000 runs, 2023 costs):</strong> none yields a positive NPV; the LCOA ranges from 1,143 to 1,683 USD/t (P10–P90), above the 520–780 USD/t price range. With 2030 costs, the probability of a positive NPV is 2.5%.</li><li><strong>Sobol indices (NPV):</strong> wind CAPEX (S<sub>T</sub> = 0.32), electrolyser CAPEX (0.26) and ammonia price (0.25) have similar weight, followed by the capacity factor (0.12). For the LCOA, the capacity factor (0.38) and the discount rate (0.28) dominate.</li><li><strong>Path to viability with offshore wind:</strong> with the current electrolyser cost, 650 USD/t cannot be reached at any positive wind CAPEX; with the 2030 electrolyser it would require ~775 USD/kW, far below the IRENA outlook (2,316 USD/kW).</li></ul>
+<ul class="lang-pt" style="color: var(--text-muted); padding-left: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;"><li><strong>Monte Carlo (10.000 rodadas, custos 2023):</strong> nenhuma dá VPL positivo; o LCOA vai de 1,143 a 1,683 USD/t (P10–P90), acima da faixa de preços de 520–780 USD/t. Com custos de 2030, a probabilidade de VPL positivo é 2.5 %.</li><li><strong>Índices de Sobol (VPL):</strong> CAPEX eólico (S<sub>T</sub> = 0.32), CAPEX do eletrolisador (0.26) e preço da amônia (0.25) pesam de forma parecida, seguidos do fator de capacidade (0.12). Para o LCOA dominam o fator de capacidade (0.38) e a taxa de desconto (0.28).</li><li><strong>Caminho para a viabilidade com eólica offshore:</strong> com o custo atual do eletrolisador, 650 USD/t não é alcançado com nenhum CAPEX eólico positivo; com o eletrolisador de 2030 seria necessário ~775 USD/kW, muito abaixo da projeção da IRENA (2.316 USD/kW).</li></ul>
+            <div class="image-gallery">
+                <div class="img-container"><img src="figuras/fig_mc_corrected.png" alt="Monte Carlo of the corrected model: (a) NPV; (b) cumulative distribution of the LCOA." loading="lazy"><div class="img-caption"><span class="lang-es">Monte Carlo del modelo corregido: (a) VPN; (b) distribución acumulada del LCOA.</span><span class="lang-en">Monte Carlo of the corrected model: (a) NPV; (b) cumulative distribution of the LCOA.</span><span class="lang-pt">Monte Carlo do modelo corrigido: (a) VPL; (b) distribuição acumulada do LCOA.</span></div></div>
+                <div class="img-container"><img src="figuras/fig_sobol.png" alt="First-order and total Sobol indices for NPV and LCOA." loading="lazy"><div class="img-caption"><span class="lang-es">Índices de Sobol de primer orden y totales para el VPN y el LCOA.</span><span class="lang-en">First-order and total Sobol indices for NPV and LCOA.</span><span class="lang-pt">Índices de Sobol de primeira ordem e totais para o VPL e o LCOA.</span></div></div>
+                <div class="img-container"><img src="figuras/fig_tornado.png" alt="One-at-a-time sensitivity of the NPV." loading="lazy"><div class="img-caption"><span class="lang-es">Sensibilidad del VPN de un factor a la vez.</span><span class="lang-en">One-at-a-time sensitivity of the NPV.</span><span class="lang-pt">Sensibilidade do VPL de um fator por vez.</span></div></div>
+                <div class="img-container"><img src="figuras/fig_lcoa_map.png" alt="LCOA versus offshore wind and electrolyser CAPEX (CF 50%, r 8%); solid line: 650 USD/t." loading="lazy"><div class="img-caption"><span class="lang-es">LCOA según el CAPEX eólico marino y del electrolizador (CF 50 %, r 8 %); línea sólida: 650 USD/t.</span><span class="lang-en">LCOA versus offshore wind and electrolyser CAPEX (CF 50%, r 8%); solid line: 650 USD/t.</span><span class="lang-pt">LCOA conforme o CAPEX eólico offshore e do eletrolisador (FC 50 %, r 8 %); linha sólida: 650 USD/t.</span></div></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Interactive Simulator Section -->
     <section id="simulador" class="section" style="background-color: rgba(19, 26, 38, 0.5);">
         <div class="container">
             <h2 class="section-title">
-                <span class="lang-es">4. Simulador Técnico-Económico Interactivo</span>
-                <span class="lang-en">4. Interactive Technical-Economic Simulator</span>
-                <span class="lang-pt">4. Simulador Técnico-Econômico Interativo</span>
+                <span class="lang-es">8. Simulador técnico-económico interactivo</span>
+                <span class="lang-en">8. Interactive techno-economic simulator</span>
+                <span class="lang-pt">8. Simulador técnico-econômico interativo</span>
             </h2>
             <p style="color: var(--text-muted); max-width: 900px; margin-bottom: 2.5rem;">
-                <span class="lang-es">Modifica los parámetros unitarios de CAPEX y el precio de venta en tiempo real para visualizar cómo evoluciona la trayectoria de flujo de caja acumulado a 30 años y calcular el payback estimado del proyecto de manera dinámica.</span>
-                <span class="lang-en">Modify the unit CAPEX parameters and the sale price in real-time to visualize how the 30-year cumulative cash flow trajectory evolves and dynamically calculate the estimated project payback.</span>
-                <span class="lang-pt font-pt">Modifique os parâmetros unitários de CAPEX e o preço de venda em tempo real para visualizar como a trajetória do fluxo de caixa acumulado de 30 anos evolui e calcular dinamicamente o payback estimado do projeto.</span>
+                <span class="lang-es">Elige el modelo y modifica los parámetros. El <strong>modelo original</strong> reproduce las ecuaciones de AnyLogic (8,000 h/año, flujo sin descontar, payback simple). El <strong>modelo corregido</strong> usa el factor de capacidad, el consumo auxiliar, el CAPEX de síntesis por tonelada, el reemplazo de stacks y el flujo de caja descontado del caso B (planta de 3 GW con eólica marina).</span>
+                <span class="lang-en">Choose the model and change the inputs. The <strong>original model</strong> reproduces the AnyLogic equations (8,000 h/yr, undiscounted cash flow, simple payback). The <strong>corrected model</strong> uses the capacity factor, auxiliary consumption, synthesis CAPEX per tonne, stack replacement and discounted cash flow of Case B (3 GW offshore wind plant).</span>
+                <span class="lang-pt">Escolha o modelo e altere os parâmetros. O <strong>modelo original</strong> reproduz as equações do AnyLogic (8.000 h/ano, fluxo sem desconto, payback simples). O <strong>modelo corrigido</strong> usa o fator de capacidade, o consumo auxiliar, o CAPEX de síntese por tonelada, a substituição de stacks e o fluxo de caixa descontado do caso B (usina de 3 GW com eólica offshore).</span>
             </p>
 
-            <div class="simulator-container">
+            <div class="simulator-container sim-orig" id="sim">
                 <div class="control-panel">
+                    <h4 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <span class="lang-es">Modelo</span><span class="lang-en">Model</span><span class="lang-pt">Modelo</span>
+                    </h4>
+                    <div class="mode-switch">
+                        <button class="btn active-btn" id="mode-btn-orig" onclick="setMode('orig')"><span class="lang-es">Original</span><span class="lang-en">Original</span><span class="lang-pt">Original</span></button>
+                        <button class="btn" id="mode-btn-corr" onclick="setMode('corr')"><span class="lang-es">Corregido</span><span class="lang-en">Corrected</span><span class="lang-pt">Corrigido</span></button>
+                    </div>
                     <h4 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
                         <span class="lang-es">Preajustes Fijos</span>
                         <span class="lang-en">Fixed Presets</span>
                         <span class="lang-pt">Predefinições Fixas</span>
                     </h4>
-                    <div class="scenario-buttons">
+                    <div class="scenario-buttons mode-corr">
+                        <button class="btn btn-c23 active-btn" onclick="loadPreset('c23')">2023</button>
+                        <button class="btn btn-c30" onclick="loadPreset('c30')">2030</button>
+                        <button class="btn btn-c30b" onclick="loadPreset('c30b')"><span class="lang-es">2030 + CF 60 %, r 6 %</span><span class="lang-en">2030 + CF 60%, r 6%</span><span class="lang-pt">2030 + FC 60 %, r 6 %</span></button>
+                    </div>
+                    <div class="scenario-buttons mode-orig">
                         <button class="btn btn-p10" onclick="loadPreset('p10')">
                             <span class="lang-es">Peor</span><span class="lang-en">Worst</span><span class="lang-pt">Pior</span>
                         </button>
@@ -1319,7 +1411,7 @@
                             </span>
                             <span class="val" id="lbl-eolica">$6,235</span>
                         </div>
-                        <input type="range" id="input-eolica" min="4500" max="8000" step="50" value="6235" oninput="updateSimulation()">
+                        <input type="range" id="input-eolica" min="1500" max="8000" step="1" value="6235" oninput="updateSimulation()">
                     </div>
 
                     <div class="control-group">
@@ -1331,10 +1423,10 @@
                             </span>
                             <span class="val" id="lbl-eletro">$600</span>
                         </div>
-                        <input type="range" id="input-eletro" min="300" max="1000" step="10" value="600" oninput="updateSimulation()">
+                        <input type="range" id="input-eletro" min="300" max="2600" step="10" value="600" oninput="updateSimulation()">
                     </div>
 
-                    <div class="control-group">
+                    <div class="control-group mode-orig">
                         <div class="control-label">
                             <span>
                                 <span class="lang-es">Reactor Haber-Bosch ($/kW)</span>
@@ -1343,7 +1435,7 @@
                             </span>
                             <span class="val" id="lbl-haber">$0.0787</span>
                         </div>
-                        <input type="range" id="input-haber" min="0.05" max="0.12" step="0.001" value="0.0787" oninput="updateSimulation()">
+                        <input type="range" id="input-haber" min="0.05" max="0.12" step="0.0001" value="0.0787" oninput="updateSimulation()">
                     </div>
 
                     <div class="control-group">
@@ -1356,6 +1448,22 @@
                             <span class="val" id="lbl-preco">$650</span>
                         </div>
                         <input type="range" id="input-preco" min="400" max="900" step="10" value="650" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group mode-corr">
+                        <div class="control-label">
+                            <span><span class="lang-es">Factor de capacidad (%)</span><span class="lang-en">Capacity factor (%)</span><span class="lang-pt">Fator de capacidade (%)</span></span>
+                            <span class="val" id="lbl-cf">50%</span>
+                        </div>
+                        <input type="range" id="input-cf" min="30" max="70" step="1" value="50" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group mode-corr">
+                        <div class="control-label">
+                            <span><span class="lang-es">Tasa de descuento (%)</span><span class="lang-en">Discount rate (%)</span><span class="lang-pt">Taxa de desconto (%)</span></span>
+                            <span class="val" id="lbl-wacc">8%</span>
+                        </div>
+                        <input type="range" id="input-wacc" min="4" max="12" step="0.5" value="8" oninput="updateSimulation()">
                     </div>
                 </div>
 
@@ -1371,17 +1479,15 @@
                         </div>
                         <div class="metric-card" style="border-top: 3px solid var(--accent-blue);">
                             <div class="param-lbl">
-                                <span class="lang-es">Neto Anual</span>
-                                <span class="lang-en">Net Annual</span>
-                                <span class="lang-pt">Líquido Anual</span>
+<span class="mode-orig"><span class="lang-es">Neto Anual</span><span class="lang-en">Net Annual</span><span class="lang-pt">Líquido Anual</span></span>
+                                <span class="mode-corr"><span class="lang-es">VPN</span><span class="lang-en">NPV</span><span class="lang-pt">VPL</span></span>
                             </div>
                             <div class="metric-val" id="val-net">$1.46 B</div>
                         </div>
                         <div class="metric-card" style="border-top: 3px solid var(--accent-green);">
                             <div class="param-lbl">
-                                <span class="lang-es">Payback Simple</span>
-                                <span class="lang-en">Simple Payback</span>
-                                <span class="lang-pt">Payback Simples</span>
+<span class="mode-orig"><span class="lang-es">Payback Simple</span><span class="lang-en">Simple Payback</span><span class="lang-pt">Payback Simples</span></span>
+                                <span class="mode-corr"><span class="lang-es">LCOA (USD/t)</span><span class="lang-en">LCOA (USD/t)</span><span class="lang-pt">LCOA (USD/t)</span></span>
                             </div>
                             <div class="metric-val text-green" id="val-payback">15 Años</div>
                         </div>
@@ -1406,6 +1512,11 @@
                 <span class="lang-en">Technical-Economic Simulation and Methodological Analysis Report.</span>
                 <span class="lang-pt">Relatório Metodológico de Simulação e Análise Técnico-Econômica.</span>
             </p>
+            <p style="margin-bottom: 0.5rem; font-size: 0.85rem;">
+                C. Pereira Felicidade, C. R. Vaz, M. Uriona Maldonado (UFSC) · S. Zapata (Universidad EIA) ·
+                <a href="https://github.com/sebastianzapatar/vaz-uriona-pereira"><span class="lang-es">Código y datos</span><span class="lang-en">Code and data</span><span class="lang-pt">Código e dados</span></a> ·
+                <span class="lang-es">Viento y radiación: ERA5 (Copernicus) vía Open-Meteo</span><span class="lang-en">Wind and irradiance: ERA5 (Copernicus) via Open-Meteo</span><span class="lang-pt">Vento e irradiância: ERA5 (Copernicus) via Open-Meteo</span>
+            </p>
             <p style="font-size: 0.8rem; color: rgba(255,255,255,0.2);">
                 <span class="lang-es">© 2026 - Universidad EIA. Todos los derechos reservados.</span>
                 <span class="lang-en">© 2026 - EIA University. All rights reserved.</span>
@@ -1419,8 +1530,54 @@
         const presets = {
             p10: { eolica: 7170, eletro: 720, haber: 0.0905, preco: 520 },
             p50: { eolica: 6235, eletro: 600, haber: 0.0787, preco: 650 },
-            p90: { eolica: 5300, eletro: 480, haber: 0.0669, preco: 780 }
+            p90: { eolica: 5300, eletro: 480, haber: 0.0669, preco: 780 },
+            // modelo corregido (caso B): costos 2023 (IRENA 2024, IEA 2024) y 2030 (IRENA 2025, IEA NZE)
+            c23: { eolica: 3138, eletro: 2160, preco: 650, cf: 50, wacc: 8 },
+            c30: { eolica: 2316, eletro: 960, preco: 650, cf: 50, wacc: 8 },
+            c30b: { eolica: 2316, eletro: 960, preco: 650, cf: 60, wacc: 6 }
         };
+        let simMode = 'orig';
+
+        // Modelo corregido (caso B del artículo; mismo cálculo que articulo/analisis/modelo_articulo.py)
+        const CB = { secH2: 47.0, h2PerNH3: 0.178, secAux: 0.70, hbT: 654.7, omWind: 92.5, omEl: 0.03, omHb: 0.01,
+                     port: 0.96, land: 5328.27 / 5.5859 * 17.5182, stackFrac: 0.35, stackLife: 80000, N: 30 };
+        function correctedCase(wind, elec, price, cf, r) {
+            const hours = cf * 8760;
+            const secNH3 = CB.secH2 * CB.h2PerNH3 + CB.secAux;          // kWh/kg NH3
+            const prod = POTENCIA * hours / secNH3 / 1000;               // t NH3/año
+            const capexW = POTENCIA * wind, capexE = POTENCIA * elec, capexHb = CB.hbT * prod;
+            const capex = capexW + capexE + capexHb;
+            const opex = CB.omWind * POTENCIA + CB.omEl * capexE + CB.omHb * capexHb + CB.port * prod + CB.land;
+            const flows = Array(CB.N + 1).fill(prod * price - opex);
+            flows[0] = -capex;
+            const repl = [];
+            for (let k = 1; k < 10; k++) {
+                const y = Math.ceil(k * CB.stackLife / hours);
+                if (y < CB.N) repl.push(y);
+            }
+            repl.forEach(y => { flows[y] -= CB.stackFrac * capexE; });
+            const pv = rate => flows.reduce((a, f, t) => a + f * Math.pow(1 + rate, -t), 0);
+            const npv = pv(r);
+            const crf = r * Math.pow(1 + r, CB.N) / (Math.pow(1 + r, CB.N) - 1);
+            const pvRepl = repl.reduce((a, y) => a + CB.stackFrac * capexE * Math.pow(1 + r, -y), 0);
+            const lcoa = (crf * (capex + pvRepl) + opex) / prod;
+            let irr = NaN, lo = -0.5, hi = 1.0;                           // bisección (como brentq en Python)
+            if (pv(lo) * pv(hi) < 0) {
+                for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; (pv(lo) * pv(m) <= 0) ? hi = m : lo = m; }
+                irr = (lo + hi) / 2;
+            }
+            let acc = 0;
+            const dcum = flows.map((f, t) => (acc += f * Math.pow(1 + r, -t)));
+            return { capex, npv, lcoa, irr, dcum };
+        }
+
+        function setMode(mode) {
+            simMode = mode;
+            document.getElementById('sim').className = `simulator-container sim-${mode}`;
+            document.getElementById('mode-btn-orig').classList.toggle('active-btn', mode === 'orig');
+            document.getElementById('mode-btn-corr').classList.toggle('active-btn', mode === 'corr');
+            loadPreset(mode === 'orig' ? 'p50' : 'c23');
+        }
 
         const POTENCIA = 3000000;
         const HORAS = 8000;
@@ -1435,6 +1592,7 @@
         const langTexts = {
             es: {
                 chartLabel: 'Flujo de Caja Acumulado (Miles de Millones USD)',
+                chartLabelDisc: 'Flujo de Caja Descontado Acumulado (Miles de Millones USD)',
                 chartXAxis: 'Año del Proyecto',
                 sinRetorno: 'Sin Retorno',
                 anios: ' Años',
@@ -1442,6 +1600,7 @@
             },
             en: {
                 chartLabel: 'Cumulative Cash Flow (Billion USD)',
+                chartLabelDisc: 'Cumulative Discounted Cash Flow (Billion USD)',
                 chartXAxis: 'Project Year',
                 sinRetorno: 'No Payback',
                 anios: ' Years',
@@ -1449,6 +1608,7 @@
             },
             pt: {
                 chartLabel: 'Fluxo de Caixa Acumulado (Bilhões USD)',
+                chartLabelDisc: 'Fluxo de Caixa Descontado Acumulado (Bilhões USD)',
                 chartXAxis: 'Ano do Projeto',
                 sinRetorno: 'Sem Retorno',
                 anios: ' Anos',
@@ -1477,21 +1637,23 @@
             const p = presets[presetName];
             document.getElementById('input-eolica').value = p.eolica;
             document.getElementById('input-eletro').value = p.eletro;
-            document.getElementById('input-haber').value = p.haber;
+            if (p.haber !== undefined) document.getElementById('input-haber').value = p.haber;
             document.getElementById('input-preco').value = p.preco;
+            if (p.cf !== undefined) document.getElementById('input-cf').value = p.cf;
+            if (p.wacc !== undefined) document.getElementById('input-wacc').value = p.wacc;
 
             // Update button states
             document.querySelectorAll('.scenario-buttons .btn').forEach(btn => {
                 btn.classList.remove('active-btn');
             });
-            document.querySelector(`.btn-${presetName}`).classList.add('active-btn');
+            document.querySelector(`.scenario-buttons .btn-${presetName}`).classList.add('active-btn');
 
             updateSimulation();
         }
 
         function formatBillion(value) {
             const t = langTexts[currentLang];
-            return '$' + (value / 1e9).toFixed(2) + t.billon;
+            return (value < 0 ? '−$' : '$') + Math.abs(value / 1e9).toFixed(2) + t.billon;
         }
 
         // Main Simulation calculation
@@ -1507,6 +1669,23 @@
             document.getElementById('lbl-eletro').innerText = '$' + custoEletro.toLocaleString();
             document.getElementById('lbl-haber').innerText = '$' + custoHaber.toFixed(4);
             document.getElementById('lbl-preco').innerText = '$' + precoVenda.toLocaleString();
+
+            if (simMode === 'corr') {
+                const cf = parseFloat(document.getElementById('input-cf').value);
+                const wacc = parseFloat(document.getElementById('input-wacc').value);
+                document.getElementById('lbl-cf').innerText = cf + '%';
+                document.getElementById('lbl-wacc').innerText = wacc + '%';
+                const res = correctedCase(custoEolica, custoEletro, precoVenda, cf / 100, wacc / 100);
+                const t = langTexts[currentLang];
+                document.getElementById('val-capex').innerText = formatBillion(res.capex);
+                document.getElementById('val-net').innerText = formatBillion(res.npv);
+                const el = document.getElementById('val-payback');
+                el.innerText = Math.round(res.lcoa).toLocaleString('en-US');
+                el.style.color = res.lcoa <= precoVenda ? '#10b981' : '#f87171';
+                updateChart(Array.from({length: 31}, (_, i) => i), res.dcum.map(v => v / 1e9), t.chartLabelDisc, t.chartXAxis);
+                return;
+            }
+            document.getElementById('val-payback').style.color = '';
 
             // Computations
             const capex = (POTENCIA * custoEolica) + (POTENCIA * custoEletro) + (POTENCIA * custoHaber) + USO_TERRA;
@@ -1594,7 +1773,7 @@
                                     color: '#94a3b8',
                                     callback: function(value) {
                                         const text = langTexts[currentLang];
-                                        return '$' + value.toFixed(1) + text.billon;
+                                        return (value < 0 ? '−$' : '$') + Math.abs(value).toFixed(1) + text.billon;
                                     }
                                 },
                                 grid: {
