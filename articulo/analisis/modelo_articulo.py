@@ -778,7 +778,7 @@ with open(ROOT / "resultados.tex", "w") as f:
     f.write("% Archivo generado por analisis/modelo_articulo.py -- NO editar a mano\n")
     for k, v in R.items():
         f.write(f"\\newcommand{{\\{k}}}{{{v.replace(',', '{,}')}}}\n")
-# highlights para ECM (archivo aparte; 3-5 viñetas de <= 85 caracteres). Mantener igual que main.tex
+# highlights para ECM (archivo aparte, fuera de main.tex; 3-5 viñetas de <= 85 caracteres)
 HL = [
     "Ten years of hourly ERA5 data size a 3 GW green ammonia export plant in Brazil",
     "A two-month seasonal wind lull sets the hydrogen storage and synthesis capacity",
@@ -788,6 +788,12 @@ HL = [
 ]
 assert all(len(h) <= 85 for h in HL), [len(h) for h in HL]
 (ROOT / "highlights.txt").write_text("\n".join(HL) + "\n")
+(ROOT / "highlights.tex").write_text(
+    "% Archivo generado por analisis/modelo_articulo.py -- NO editar a mano\n"
+    "\\documentclass[12pt]{article}\n\\usepackage[margin=2.5cm]{geometry}\n\\pagestyle{empty}\n"
+    "\\begin{document}\n\\section*{Highlights}\n\\begin{itemize}\n"
+    + "".join(f"\\item {h.replace('%', '\\%')}\n" for h in HL)
+    + "\\end{itemize}\n\\end{document}\n")
 
 with open(ROOT / "resultados.json", "w") as f:
     json.dump(R, f, indent=2, ensure_ascii=False)

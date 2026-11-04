@@ -28,3 +28,6 @@ articulo/*.png
 articulo/figures/
 articulo/analisis/.venv/
 articulo/analisis/__pycache__/
+
+# Correcciones de coautores (registro local, no se publica)
+correciones Mauro-Carol/
